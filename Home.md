@@ -11,8 +11,7 @@ from a [Data Exchange Layer](http://www.mcafee.com/us/solutions/data-exchange-la
 
 The DXL Streaming Service exposes a REST-based API that communicates
 with a back-end streaming platform. The streaming service
-performs authentication and authorization and exposes methods to retrieve
-and produce records.
+performs authentication and authorization and exposes methods to retrieve records.
 
 ## Installation
 
