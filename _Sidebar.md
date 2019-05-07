@@ -1,4 +1,4 @@
-[Home]
+[[Home]]
 
 **OpenDXL Streaming Java Client Library**
 
