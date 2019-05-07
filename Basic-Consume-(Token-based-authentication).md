@@ -79,3 +79,7 @@ records from any records which are received from the streaming service are
 passed in a call to the `consumerRecordCallback` instance. Note that if no records
 are received from a poll attempt, an empty list of records is passed into the
 `consumerRecordCallback` function.
+
+As records are received by the sample, the contents of the messages
+should be displayed to the output window. The output should appear similar to
+the following:
