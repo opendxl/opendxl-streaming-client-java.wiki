@@ -17,3 +17,5 @@
 **Examples**
 
   * [Consume](Basic-Consume-%28Token-based-authentication%29)
+  * [Consume](Basic-Consume-%28User And Password authentication%29)
+
