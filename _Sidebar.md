@@ -1,3 +1,3 @@
 **Examples**
-
-  * [Consume](Basic-Consume)
+  ### OpenDXL Streaming Java
+  * [Home](Overview)
