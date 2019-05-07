@@ -21,4 +21,4 @@ To start using the OpenDXL Streaming Java client library:
 * Extract the release .zip file
 * View the `README.html` file located at the root of the extracted files.
   * The `README` links to the documentation which includes installation instructions and usage examples.
-  * The SDK documentation is also available on-line [here]().
+  * The Javadoc API documentation is also available on-line [here](TBD).
