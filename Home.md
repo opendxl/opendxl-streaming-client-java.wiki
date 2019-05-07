@@ -15,6 +15,10 @@ performs authentication and authorization and exposes methods to retrieve record
 
 ## Installation
 
-To start using the OpenDXL Streaming Python client library:
+To start using the OpenDXL Streaming Java client library:
 
-TBD
+* Download the [Latest Release](https://github.com/opendxl/opendxl-streaming-client-java/releases)
+* Extract the release .zip file
+* View the `README.html` file located at the root of the extracted files.
+  * The `README` links to the documentation which includes installation instructions and usage examples.
+  * The SDK documentation is also available on-line [here]().
