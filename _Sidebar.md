@@ -16,6 +16,6 @@
   
 **Examples**
 
-  * [Consume](Basic Consume Token-based authentication)
+  * [Consume](Basic-Consume-(Token-based-authentication))
   * [Consume](Basic Consume User And Password authentication)
 
