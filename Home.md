@@ -1,7 +1,7 @@
 # OpenDXL Streaming Java Client Library
 
 See the navigation bar on the right for an overview of the OpenDXL Streaming
-Python Client Library and examples.
+Java Client Library and examples.
 
 ## Overview
 
