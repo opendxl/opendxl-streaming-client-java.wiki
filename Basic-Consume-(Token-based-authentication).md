@@ -70,3 +70,12 @@ each record, its metadata  and returns `true` to indicate that the channel shoul
 continue consuming records. Note that if the `consumerRecordCallback` function were
 to instead return `false`, the `run()` method would stop polling the service
 for new records and would instead return.
+
+The final step is to call the `run()` method. The `run()` method establishes a
+consumer instance with the service, subscribes the consumer instance for records
+delivered to the `topics` included in the `channelTopicSubscriptions`
+variable, and continuously polls the streaming service for available records. The
+records from any records which are received from the streaming service are
+passed in a call to the `consumerRecordCallback` instance. Note that if no records
+are received from a poll attempt, an empty list of records is passed into the
+`consumerRecordCallback` function.
