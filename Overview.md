@@ -1,4 +1,3 @@
-# Overview
 The OpenDXL Streaming Java client library is used to consume records
 from a [Data Exchange Layer](http://www.mcafee.com/us/solutions/data-exchange-layer.aspx)
 (DXL) Streaming Service.
