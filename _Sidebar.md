@@ -16,4 +16,4 @@
   
 **Examples**
 
-  * [Consume](Basic-Consume)
+  * [Consume](Basic Consume (Token based authentication))
