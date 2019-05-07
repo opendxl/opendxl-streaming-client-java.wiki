@@ -62,3 +62,11 @@ The first step is to create a `Channel` instance, which establishes a channel
 to the streaming service. The channel includes the URL to the streaming
 service, `channelUrl`, and TOKEN that the client uses to authenticate
 itself to the service, `new ChannelAuthToken(token)`. It also includes a certificate, `verifyCertificateBundle` , and HTTP proxy settings `new HttpProxySettings(...)`
+
+The example defines a `consumerRecordCallback` instance which is invoked with the
+`consumerRecords` extracted from records consumed from the
+channel. The `consumerRecordCallback` function outputs the contents of the
+each record, its metadata  and returns `true` to indicate that the channel should
+continue consuming records. Note that if the `consumerRecordCallback` function were
+to instead return `false`, the `run()` method would stop polling the service
+for new records and would instead return.
