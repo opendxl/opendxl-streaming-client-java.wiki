@@ -14,7 +14,6 @@
   * [ChannelAuthToken](https://opendxl.github.io/opendxl-streaming-client-java/docs/javadoc/com/opendxl/streaming/client/auth/ChannelAuthToken.html)
   * [ChannelAuthUserPass](https://opendxl.github.io/opendxl-streaming-client-java/docs/javadoc/com/opendxl/streaming/client/auth/ChannelAuthUserPass.html)
   * [HttpProxySettings](https://opendxl.github.io/opendxl-streaming-client-java/docs/javadoc/com/opendxl/streaming/client/HttpProxySettings.html)
-  * [Command Line Interface](https://opendxl.github.io/opendxl-streaming-client-java/docs/javadoc/com/opendxl/streaming/cli/CommandLineInterface.html)
 
 **Consume Examples**
 
