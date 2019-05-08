@@ -29,4 +29,13 @@ Option (* = required)                  Description
                                          service.                            
 --verify-cert-bundle <String: verify-  The ca certificate. (default: )       
   cert-bundle>                
-```  
+```
+
+### Operations
+#### Login
+
+```
+$ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar --operation login --auth-url https://localhost:8080/login --user <USER_NAME> --password <PASSWORD> --verify-cert-bundle cerf-file-name.crt
+
+{"code":"200","result":"TOKEN3","options":{"password":["PASSWORD"],"auth-url":["https://localhost:8080/login"],"verify-cert-bundle":["cerf-file-name.crt"],"user":["USER_NAME"],"http-proxy":[""]}}
+```
