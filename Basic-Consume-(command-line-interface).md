@@ -2,6 +2,7 @@ OpenDXL streaming client can be invoked from command line for testing or checkin
 
 ```
 $ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar
+
 ERROR: There are not options
 Option (* = required)                  Description                           
 ---------------------                  -----------                           
