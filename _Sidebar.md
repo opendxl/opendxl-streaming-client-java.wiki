@@ -10,11 +10,8 @@
 
 **SDK Modules**
 
-  * [Channel]
-  * [Auth]
-  * [Error]
-  * [Command Line Interface]
-
+  * [Channel](https://opendxl.github.io/opendxl-streaming-client-java/docs/javadoc/com/opendxl/streaming/client/Channel.html) 
+  * [Command Line Interface](https://opendxl.github.io/opendxl-streaming-client-java/docs/javadoc/com/opendxl/streaming/cli/CommandLineInterface.html) 
   
 **Examples**
 
