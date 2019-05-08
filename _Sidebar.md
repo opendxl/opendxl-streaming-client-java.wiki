@@ -20,6 +20,6 @@
 
   * [Consume (token-based auth)](Basic-Consume-(Token-based-authentication))
   * [Consume (user and pass auth)](Basic-Consume-(User-And-Pass-authentication))
-  * [Consume (command line)](Basic-Consume-(Command Line Interface))
+  * [Consume (command line)](Basic-Consume-(command-line-interface))
 
 
