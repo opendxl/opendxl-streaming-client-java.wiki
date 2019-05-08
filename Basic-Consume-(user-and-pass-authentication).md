@@ -5,6 +5,9 @@ The majority of the sample code is shown below:
 ### Sample Code
 
 ```java
+final String channelUsername = "me";
+final String channelPassword = "secret";
+
 httpProxySettings = new HttpProxySettings(true,
         "10.20.30.40",
         8080,
