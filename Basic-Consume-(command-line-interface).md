@@ -1,4 +1,4 @@
-OpenDXL streaming client can be invoked from command line for testing or checking purposes. Executing like a standard Java library with no arguments, it will output the help:
+OpenDXL streaming client can be invoked from command line for testing or checking purposes. Executing it like a standard Java library with no arguments, it will output the help:
 
 ```
 $ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar
