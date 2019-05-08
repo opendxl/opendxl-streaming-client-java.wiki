@@ -16,10 +16,10 @@
   * [HttpProxySettings](https://opendxl.github.io/opendxl-streaming-client-java/docs/javadoc/com/opendxl/streaming/client/HttpProxySettings.html)
   * [Command Line Interface](https://opendxl.github.io/opendxl-streaming-client-java/docs/javadoc/com/opendxl/streaming/cli/CommandLineInterface.html)
 
-**Examples**
+**Consume Examples**
 
-  * [Consume (token-based auth)](Basic-Consume-(Token-based-authentication))
-  * [Consume (user and pass auth)](Basic-Consume-(User-And-Pass-authentication))
-  * [Consume (command line)](Basic-Consume-(command-line-interface))
+  * [Token-based Auth](Basic-Consume-(Token-based-authentication))
+  * [User and Pass Auth](Basic-Consume-(User-And-Pass-authentication))
+  * [Command Line Interface](Basic-Consume-(command-line-interface))
 
 
