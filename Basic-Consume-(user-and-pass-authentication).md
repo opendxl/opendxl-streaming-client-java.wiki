@@ -67,3 +67,8 @@ ConsumerRecordProcessor consumerRecordCallback = new ConsumerRecordProcessor() {
 // Consume records indefinitely
 channel.run(consumerRecordCallback, channelTopicSubscriptions);
 ```
+
+The first step is to create a `Channel` instance, which establishes a channel
+to the streaming service. The channel includes the URL to the streaming
+service, `channelUrl`, and credentials that the client uses to authenticate
+itself to the service, `channelUsername` and `channelPassword`. It also includes a certificate, `verifyCertificateBundle` , and HTTP proxy settings `httpProxySettings` created previously.
