@@ -8,11 +8,14 @@
 * [Javadoc API Documentation](https://opendxl.github.io/opendxl-streaming-client-java/docs/javadoc/index.html)
 * [[FAQ]]
 
-**SDK Modules**
+**Main classes**
 
-  * [Channel](https://opendxl.github.io/opendxl-streaming-client-java/docs/javadoc/com/opendxl/streaming/client/Channel.html) 
-  * [Command Line Interface](https://opendxl.github.io/opendxl-streaming-client-java/docs/javadoc/com/opendxl/streaming/cli/CommandLineInterface.html) 
-  
+  * [Channel](https://opendxl.github.io/opendxl-streaming-client-java/docs/javadoc/com/opendxl/streaming/client/Channel.html)
+  * [ChannelAuthToken](https://opendxl.github.io/opendxl-streaming-client-java/docs/javadoc/com/opendxl/streaming/client/auth/ChannelAuthToken.html)
+  * [ChannelAuthUserPass](https://opendxl.github.io/opendxl-streaming-client-java/docs/javadoc/com/opendxl/streaming/client/auth/ChannelAuthUserPass.html)
+  * [HttpProxySettings](https://opendxl.github.io/opendxl-streaming-client-java/docs/javadoc/com/opendxl/streaming/client/HttpProxySettings.html)
+  * [Command Line Interface](https://opendxl.github.io/opendxl-streaming-client-java/docs/javadoc/com/opendxl/streaming/cli/CommandLineInterface.html)
+
 **Examples**
 
   * [Consume (token-based auth)](Basic-Consume-(Token-based-authentication))
