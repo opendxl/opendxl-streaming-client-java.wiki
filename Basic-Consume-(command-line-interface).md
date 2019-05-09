@@ -51,7 +51,7 @@ subscription | get the list of topics subscribed to
 
 The sequence invocation of CLI operations to get records assuming a token has been already gotten is: `create` -> `subscribe` -> `consume` . Because of the polling model, `consume` operation should be called repeatedly to read the following records. 
 
-#### login
+##### login
 It is operation argument to get a identity token. The token is a prerequisite for the rest of the CLI operations. 
 
 Mandatory  Arguments | Description
@@ -61,6 +61,7 @@ Mandatory  Arguments | Description
 `--password` | Identity REST service password
 `--verify-cert-bundle` | Certificate file name to be able to hit Identity REST service
 
+###### example
 ```
 $ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar --operation login --auth-url https://localhost:8080/login --user <USER_NAME> --password <PASSWORD> --verify-cert-bundle cerf-file-name.crt
 
