@@ -54,7 +54,7 @@ The sequence invocation of CLI operations to get records assuming a token has be
 ##### login
 It is operation argument to get a identity token. The token is a prerequisite for the rest of the CLI operations. 
 
-Mandatory  Arguments | Description
+Mandatory Options for login | Description
 ------------ | -------------
 `--auth-url` | Identity REST service which should return a token
 `--user` | Identity REST service user
