@@ -1,4 +1,5 @@
-OpenDXL streaming client can be invoked from command line for testing or checking purposes. Executing it like a standard Java library with no arguments, it will output the help:
+## CLI (Command Line Interface)
+OpenDXL streaming client can be invoked from command line for testing or checking purposes. Executing CLI like a standard Java library with no arguments, will output the help:
 
 ```
 $ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar
@@ -31,7 +32,24 @@ Option (* = required)                  Description
   cert-bundle>                
 ```
 
-### Operations
+
+### Operation option
+In order to get records from Streaming Service, the user has to invoke a few operations with CLI. Operations are defined by `--operation` option. For instance:
+```
+$ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar --operation <OPERATION> ...
+```
+Operation | Description
+------------ | -------------
+login | get a identity token
+create | create a consumer
+subscribe | subscribe to topics
+consume | poll records from Streaming Service
+commit | mark records as read for the consumer
+delete | close and erase a consumer
+subscription | get the list of topics subscribed to
+
+The sequence invocation of CLI operations to get records assuming a token has been already gotten is: `create` -> `subscribe` -> `consume` . Because of the polling model, `consume` operation should be called repeatedly to read the following records. 
+
 #### Login
 
 ```
