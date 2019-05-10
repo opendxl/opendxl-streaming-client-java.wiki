@@ -83,6 +83,32 @@ Mandatory Options for login | Description
 
 ###### example
 ```
-java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar --operation create --url https://localhost:8080/streaming --token TOKEN3 --cg cg1 --consumer-prefix /v1 --verify-cert-bundle cert-file-name.crt
+java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
+--operation create \
+--url https://testdatabus.fastdxl.net:447/databus/consumer-service/v1 \
+--consumer-prefix /databus/consumer-service/v1 \
+--token TOKEN3 \
+--cg cg1 \
+--verify-cert-bundle fastdxlnet.crt
 ```
-
+```json
+{
+	"code": "200",
+	"result": {
+		"consumerId": "6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7",
+		"cookie": {
+			"value": "ee92c43b218c",
+			"domain": "domain"
+		}
+	},
+	"options": {
+		"cg": ["cg1"],
+		"consumer-prefix": ["/v1"],
+		"verify-cert-bundle": ["fastdxlnet.crt"],
+		"http-proxy": [""],
+		"retry": ["true"],
+		"url": ["https://localhost:8080/streaming"],
+		"token": ["TOKEN3"]
+	}
+}
+```
