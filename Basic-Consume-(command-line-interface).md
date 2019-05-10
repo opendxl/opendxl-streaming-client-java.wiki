@@ -1,4 +1,4 @@
-## CLI (Command Line Interface)
+# CLI (Command Line Interface)
 OpenDXL streaming client can be invoked from command line for testing or checking purposes. Executing CLI like a standard Java library with no arguments, will output the help:
 
 ```
@@ -33,12 +33,12 @@ Option (* = required)                  Description
 ```
 
 
-### Operation option
+## Operation option
 In order to get records from Streaming Service, the user has to invoke a few CLI operations. Operations arguments are placed after `--operation` option. For instance:
 ```
 $ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar --operation <OPERATION_ARGUMENT> ...
 ```
-#### Operation Arguments
+### Operation Arguments
 Operation Arguments | Description
 ------------ | -------------
 login | get a identity token
@@ -51,7 +51,7 @@ subscription | get the list of topics subscribed to
 
 The sequence invocation of CLI operations to get records assuming a token has been already gotten is: `create` -> `subscribe` -> `consume` . Because of the polling model, `consume` operation should be called repeatedly to read the following records. 
 
-##### login
+### login
 It is an operation argument to get an identity token. The token is a prerequisite for the rest of the CLI operations. 
 
 Mandatory Options for login | Description
@@ -61,15 +61,31 @@ Mandatory Options for login | Description
 `--password` | Identity REST service password
 `--verify-cert-bundle` | Certificate file name to be able to hit Identity REST service
 
-###### example
+#### example
 ```
-$ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar --operation login --auth-url https://localhost:8080/login --user <USER_NAME> --password <PASSWORD> --verify-cert-bundle cerf-file-name.crt
-
-{"code":"200","result":"TOKEN3","options":{"password":["PASSWORD"],"auth-url":["https://localhost:8080/login"],"verify-cert-bundle":["cerf-file-name.crt"],"user":["USER_NAME"],"http-proxy":[""]}}
+$ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
+--operation login \
+--auth-url https://localhost:8080/login \
+--user <USER_NAME> \
+--password <PASSWORD> \ 
+--verify-cert-bundle cerf-file-name.crt
+```
+```json
+{
+	"code": "200",
+	"result": "TOKEN3",
+	"options": {
+		"password": ["PASSWORD"],
+		"auth-url": ["https://localhost:8080/login"],
+		"verify-cert-bundle": ["cerf-file-name.crt"],
+		"user": ["USER_NAME"],
+		"http-proxy": [""]
+	}
+}
 ```
 
 
-##### create
+### create
 It is an operation argument to create a consumer that will be part of a specific Consumer Group and will have specific configuration. 
 
 Mandatory Options for login | Description
@@ -81,15 +97,15 @@ Mandatory Options for login | Description
 `--verify-cert-bundle` | Certificate file name to be able to hit Streaming Service
 
 
-###### example
+#### example
 ```
 java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 --operation create \
---url https://testdatabus.fastdxl.net:447/databus/consumer-service/v1 \
---consumer-prefix /databus/consumer-service/v1 \
+--url https://localhost:8080/streaming \
+--consumer-prefix /v1 \
 --token TOKEN3 \
 --cg cg1 \
---verify-cert-bundle fastdxlnet.crt
+--verify-cert-bundle cert-file-name.crt
 ```
 ```json
 {
@@ -104,7 +120,7 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 	"options": {
 		"cg": ["cg1"],
 		"consumer-prefix": ["/v1"],
-		"verify-cert-bundle": ["fastdxlnet.crt"],
+		"verify-cert-bundle": ["cert-file-name.crt"],
 		"http-proxy": [""],
 		"retry": ["true"],
 		"url": ["https://localhost:8080/streaming"],
