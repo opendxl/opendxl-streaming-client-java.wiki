@@ -52,7 +52,7 @@ subscription | get the list of topics subscribed to
 The sequence invocation of CLI operations to get records assuming a token has been already gotten is: `create` -> `subscribe` -> `consume` . Because of the polling model, `consume` operation should be called repeatedly to read the following records. 
 
 ##### login
-It is operation argument to get a identity token. The token is a prerequisite for the rest of the CLI operations. 
+It is an operation argument to get an identity token. The token is a prerequisite for the rest of the CLI operations. 
 
 Mandatory Options for login | Description
 ------------ | -------------
@@ -70,19 +70,19 @@ $ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar --operation login
 
 
 ##### create
-It is operation argument to get a identity token. The token is a prerequisite for the rest of the CLI operations. 
+It is an operation argument to create a consumer that will be part of a specific Consumer Group and will have specific configuration. 
 
 Mandatory Options for login | Description
 ------------ | -------------
-`--auth-url` | Identity REST service which should return a token
-`--user` | Identity REST service user
-`--password` | Identity REST service password
-`--verify-cert-bundle` | Certificate file name to be able to hit Identity REST service
+`--url` | Streaming Service base URL
+`--token` | Identity token gotten by login operation
+`--cg` | Consumer Group name
+`--consumer-prefix` | Consumer prefix URL path
+`--verify-cert-bundle` | Certificate file name to be able to hit Streaming Service
+
 
 ###### example
 ```
 java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar --operation create --url https://localhost:8080/streaming --token TOKEN3 --cg cg1 --consumer-prefix /v1 --verify-cert-bundle cert-file-name.crt
-
-
 ```
 
