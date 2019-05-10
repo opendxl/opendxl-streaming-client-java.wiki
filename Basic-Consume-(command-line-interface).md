@@ -67,3 +67,22 @@ $ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar --operation login
 
 {"code":"200","result":"TOKEN3","options":{"password":["PASSWORD"],"auth-url":["https://localhost:8080/login"],"verify-cert-bundle":["cerf-file-name.crt"],"user":["USER_NAME"],"http-proxy":[""]}}
 ```
+
+
+##### create
+It is operation argument to get a identity token. The token is a prerequisite for the rest of the CLI operations. 
+
+Mandatory Options for login | Description
+------------ | -------------
+`--auth-url` | Identity REST service which should return a token
+`--user` | Identity REST service user
+`--password` | Identity REST service password
+`--verify-cert-bundle` | Certificate file name to be able to hit Identity REST service
+
+###### example
+```
+java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar --operation create --url https://localhost:8080/streaming --token TOKEN3 --cg cg1 --consumer-prefix /v1 --verify-cert-bundle cert-file-name.crt
+
+
+```
+
