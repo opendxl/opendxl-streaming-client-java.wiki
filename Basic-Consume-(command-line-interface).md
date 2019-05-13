@@ -135,3 +135,28 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 	}
 }
 ```
+
+###subscribe
+It is an operation argument to set the topics from which to receive records.
+
+Mandatory Options for subscribe | Description
+------------ | -------------
+`--topic` | One or more comma-separated topic names to subscribe to
+`--consumer-id` | Consumer Id previously obtained by create operation
+`--cookie` | Cookie value obtained by create operation
+`--domain` | Cookie Domain value obtained by create operation
+`--url` | Streaming Service base URL
+`--token` | Identity token gotten by login operation
+
+#### example
+```
+java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
+--operation subscribe \
+--topic topic-1,topic-2,topic-3 \
+--consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
+--cookie ee92c43b218c \
+--domain domain \
+--url https://testdatabus.fastdxl.net:447/databus/consumer-service/v1 \
+--token TOKEN3 \
+--consumer-prefix /databus/consumer-service/v1
+```
