@@ -95,7 +95,7 @@ $ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 ### create
 It is an operation argument to create a consumer that will be part of a specific Consumer Group and will have specific configuration. 
 
-Mandatory Options for login | Description
+Mandatory Options for create | Description
 ------------ | -------------
 `--url` | Streaming Service base URL
 `--token` | Identity token gotten by login operation
