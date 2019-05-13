@@ -136,7 +136,7 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 }
 ```
 
-###subscribe
+### subscribe
 It is an operation argument to set the topics from which to receive records.
 
 Mandatory Options for subscribe | Description
