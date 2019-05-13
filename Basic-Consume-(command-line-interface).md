@@ -160,6 +160,23 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 --token TOKEN3 \
 --consumer-prefix /databus/consumer-service/v1
 ```
+```json
+{
+	"code":"204",
+	"result":"",
+	"options":{
+		"cookie":["ee92c43b218c"],
+		"consumer-prefix":["/databus/consumer-service/v1"],
+		"domain":["domain"],
+		"consumer-id":["6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7"],
+		"verify-cert-bundle":[""],
+		"topic":["topic-1,topic-2,topic-3"],
+		"http-proxy":[""],
+		"url":["https://localhost:8080/databus/consumer-service/v1"],
+		"token":["TOKEN3"]
+	}
+}
+```
 
 ### subscriptions
 It is an operation argument to get the topics that the channel is already subscribed to. If operation is successful, then its response is HTTP 200 with a body showing the subscribed topics.
