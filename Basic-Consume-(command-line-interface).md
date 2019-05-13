@@ -10,7 +10,9 @@ Option (* = required)                  Description
 --auth-url <String: auth-url>          The URL to authorization service.     
 --cg <String: cg>                      The consumer group name.              
 --config <String: config>              The consumer configuration.
---consume-timeout <String: domain>     Consume Poll Timeout. Time that the channel waits for new records during a consume operation. Optional parameter, if absent, it defaults to zero. (default: 0)
+--consume-timeout <String: domain>     Consume Poll Timeout. Time that the channel waits for
+                                       new records during a consume operation. Optional parameter,
+                                       if absent, it defaults to zero. (default: 0)
 --consumer-id <String: consumer-id>    Consumer Id                           
 --consumer-prefix <String: consumer-   Consumer path prefix. (default:       
   prefix>                                /databus/consumer-service/v1)       
