@@ -11,14 +11,17 @@ Option (* = required)                  Description
 --cg <String: cg>                      The consumer group name.              
 --config <String: config>              The consumer configuration.
 --consume-timeout <String: domain>     Consume Poll Timeout. Time that the channel waits for
-                                       new records during a consume operation. Optional parameter,
-                                       if absent, it defaults to zero. (default: 0)
+                                       new records during a consume operation. Optional
+                                       parameter, if absent, it defaults to zero. (default: 0)
 --consumer-id <String: consumer-id>    Consumer Id                           
 --consumer-prefix <String: consumer-   Consumer path prefix. (default:       
   prefix>                                /databus/consumer-service/v1)       
 --cookie <String: cookie>              Cookie value                          
 --domain <String: domain>              Cookie domain value                   
---http-proxy <String: http-proxy>      Http Proxy settings in comma-separated format: enabled (true/false), host (URL format), port (integer), username (string), password (string). Enabled, host and port are mandatory. (default: no proxy)
+--http-proxy <String: http-proxy>      Http Proxy settings in comma-separated format:
+                                       enabled (true/false), host (URL format), port (integer),
+                                       username (string), password (string). Enabled, host and
+                                       port are mandatory. (default: no proxy)
 * --operation <String: operation>      Operations: login | create | subscribe
                                          | consume | commit | subscription   
 --password <String: password>          The password to send to authorization 
