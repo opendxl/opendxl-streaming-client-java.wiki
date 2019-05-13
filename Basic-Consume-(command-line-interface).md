@@ -137,7 +137,7 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 ```
 
 ### subscribe
-It is an operation argument to set the topics from which to receive records.
+It is an operation argument to set the topics from which to receive records. If operation is successful, then its response is HTTP 204 No Content without body.
 
 Mandatory Options for subscribe | Description
 ------------ | -------------
@@ -156,7 +156,49 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 --consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
 --cookie ee92c43b218c \
 --domain domain \
---url https://testdatabus.fastdxl.net:447/databus/consumer-service/v1 \
+--url https://localhost:8080/consumer-service/v1 \
 --token TOKEN3 \
 --consumer-prefix /databus/consumer-service/v1
+```
+
+### subscriptions
+It is an operation argument to get the topics that the channel is already subscribed to. If operation is successful, then its response is HTTP 200 with a body showing the subscribed topics.
+
+Mandatory Options for subscribe | Description
+------------ | -------------
+`--consumer-id` | Consumer Id previously obtained by create operation
+`--cookie` | Cookie value obtained by create operation
+`--domain` | Cookie Domain value obtained by create operation
+`--url` | Streaming Service base URL
+`--token` | Identity token gotten by login operation
+
+#### example
+```
+java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
+--operation subscriptions \
+--url https://localhost:8080/ \
+--token TOKEN3 \
+--consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
+--cookie ee92c43b218c \
+--domain domain
+```
+```json
+{
+	"code":"200",
+	"result":[
+		"topic-2-5ca969eb-2757-46ed-bc3f-f9266ccccea7-group0",
+		"topic-3-5ca969eb-2757-46ed-bc3f-f9266ccccea7-group0",
+		"topic-1-5ca969eb-2757-46ed-bc3f-f9266ccccea7-group0"
+	],
+	"options":{
+		"cookie":["ee92c43b218c"],
+		"consumer-prefix":["/databus/consumer-service/v1"],
+		"verify-cert-bundle":[""],
+		"consumer-id":["6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7"],
+		"domain":["domain"],
+		"http-proxy":[""],
+		"url":["https://localhost:8080/"],
+		"token":["TOKEN3"]
+	}
+}
 ```
