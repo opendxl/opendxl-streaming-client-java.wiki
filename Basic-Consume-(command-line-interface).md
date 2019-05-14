@@ -261,19 +261,19 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 			"partition":1,"offset":3
 		},
 		{
-		"routingData":{
-				"topic":"topic1-5ca969eb-2757-46ed-bc3f-f9266ccccea7",
-				"shardingKey":"pool-1-thread-1-0-2"},
-		"message":{
-			"headers":{
-				"sourceId":"abc",
-				"scope":"algo",
-				"tenantId":"5ca969eb-2757-46ed-bc3f-f9266ccccea7",
-				"zoneId":"TMP.Identity.TRUCHATOR"
+			"routingData":{
+					"topic":"topic1-5ca969eb-2757-46ed-bc3f-f9266ccccea7",
+					"shardingKey":"pool-1-thread-1-0-2"},
+			"message":{
+				"headers":{
+					"sourceId":"abc",
+					"scope":"algo",
+					"tenantId":"5ca969eb-2757-46ed-bc3f-f9266ccccea7",
+					"zoneId":"TMP.Identity.TRUCHATOR"
+				},
+				"payload":"SGVsbG8gV29ybGQgYXQ6MjAxOS0wNS0xNFQxNjoyNDoxMC4xNDEgRXh0cmE6IA=="
 			},
-			"payload":"SGVsbG8gV29ybGQgYXQ6MjAxOS0wNS0xNFQxNjoyNDoxMC4xNDEgRXh0cmE6IA=="
-		},
-		"partition":3,"offset":0
+			"partition":3,"offset":0
 		}
 	],
 	"options":{
