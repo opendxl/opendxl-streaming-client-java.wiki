@@ -219,3 +219,73 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 	}
 }
 ```
+
+### consume
+It is an operation argument to get the new records received by the subscribed topics since last call to commit. If operation is successful, then its response is HTTP 200 with a body showing the consumed records.
+
+Mandatory Options for subscribe | Description
+------------ | -------------
+`--consumer-id` | Consumer Id previously obtained by create operation
+`--cookie` | Cookie value obtained by create operation
+`--domain` | Cookie Domain value obtained by create operation
+`--url` | Streaming Service base URL
+`--token` | Identity token gotten by login operation
+
+#### example
+```
+java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
+--operation consume \
+--url http://localhost:8080/ \
+--token TOKEN3 \
+--consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
+--cookie ee92c43b218c \
+--domain domain
+```
+```json
+{
+	"code":"200",
+	"result":[
+		{
+			"routingData":{
+				"topic":"topic1-5ca969eb-2757-46ed-bc3f-f9266ccccea7",
+				"shardingKey":"pool-1-thread-1-0-1"},
+			"message":{
+				"headers":{
+					"sourceId":"abc",
+					"scope":"algo",
+					"tenantId":"5ca969eb-2757-46ed-bc3f-f9266ccccea7",
+					"zoneId":"TMP.Identity.TRUCHATOR"
+				},
+				"payload":"SGVsbG8gV29ybGQgYXQ6MjAxOS0wNS0xNFQxNjoyNDoxMC4xNDAgRXh0cmE6IA=="
+			},
+			"partition":1,"offset":3
+		},
+		{
+		"routingData":{
+				"topic":"topic1-5ca969eb-2757-46ed-bc3f-f9266ccccea7",
+				"shardingKey":"pool-1-thread-1-0-2"},
+		"message":{
+			"headers":{
+				"sourceId":"abc",
+				"scope":"algo",
+				"tenantId":"5ca969eb-2757-46ed-bc3f-f9266ccccea7",
+				"zoneId":"TMP.Identity.TRUCHATOR"
+			},
+			"payload":"SGVsbG8gV29ybGQgYXQ6MjAxOS0wNS0xNFQxNjoyNDoxMC4xNDEgRXh0cmE6IA=="
+		},
+		"partition":3,"offset":0
+		}
+	],
+	"options":{
+		"cookie":["1cb4c0a18f60078ff9312682683921286d582ce7"],
+		"consumer-prefix":["/databus/consumer-service/v1"],
+		"verify-cert-bundle":[""],
+		"consumer-id":["6d1dfd66-61f2-4525-ae70-e00ca6a9ffd728be124e-1696-403d-a9de-f52ebcf69e6f"],
+		"domain":["testdatabus.fastdxl.net"],
+		"consume-timeout":[""],
+		"http-proxy":[""],
+		"url":["http://localhost:8080/"],
+		"token":["TOKEN3"]
+	}
+}
+```
