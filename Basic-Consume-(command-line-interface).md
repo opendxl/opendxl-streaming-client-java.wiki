@@ -233,8 +233,7 @@ Mandatory Options for consume | Description
 
 Optional Options for consume | Description
 ------------ | -------------
-`--consumer-timeout` | Time limit to wait for consumer records. If no records are available when the request begins, then 
-| request will wait up to this time for new records to arrive.
+`--consumer-timeout` | Time limit to wait for consumer records. If no records are available when the request begins, then request will wait up to this time for new records to arrive.
 `--verify-cert-bundle` | If URL value begins with "https:", then certificate data is required. It must be set to a certificate file name or to certificate in string format
 
 #### example
