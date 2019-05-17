@@ -181,7 +181,7 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 ### subscriptions
 It is an operation argument to get the topics that the channel is already subscribed to. If operation is successful, then its response is HTTP 200 with a body showing the subscribed topics.
 
-Mandatory Options for subscribe | Description
+Mandatory Options for subscriptions | Description
 ------------ | -------------
 `--consumer-id` | Consumer Id previously obtained by create operation
 `--cookie` | Cookie value obtained by create operation
@@ -223,13 +223,18 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 ### consume
 It is an operation argument to get the new records received by the subscribed topics since last call to commit. If operation is successful, then its response is HTTP 200 with a body showing the consumed records.
 
-Mandatory Options for subscribe | Description
+Mandatory Options for consume | Description
 ------------ | -------------
 `--consumer-id` | Consumer Id previously obtained by create operation
 `--cookie` | Cookie value obtained by create operation
 `--domain` | Cookie Domain value obtained by create operation
 `--url` | Streaming Service base URL
 `--token` | Identity token gotten by login operation
+
+Optional Options for consume | Description
+------------ | -------------
+`--consumer-timeout` | Time to wait for consumer records
+`--verify-cert-bundle` | If URL value begins with "https:", then certificate data is required. It must be set to a certificate file name or to certificate in string format
 
 #### example
 ```
@@ -281,7 +286,7 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 		"consumer-prefix":["/databus/consumer-service/v1"],
 		"verify-cert-bundle":[""],
 		"consumer-id":["6d1dfd66-61f2-4525-ae70-e00ca6a9ffd728be124e-1696-403d-a9de-f52ebcf69e6f"],
-		"domain":["testdatabus.fastdxl.net"],
+		"domain":["domain"],
 		"consume-timeout":[""],
 		"http-proxy":[""],
 		"url":["http://localhost:8080/"],
