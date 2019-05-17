@@ -214,7 +214,7 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 		"consumer-id":["6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7"],
 		"domain":["domain"],
 		"http-proxy":[""],
-		"url":["https://localhost:8080/"],
+		"url":["http://localhost:8080/"],
 		"token":["TOKEN3"]
 	}
 }
@@ -234,13 +234,13 @@ Mandatory Options for consume | Description
 Optional Options for consume | Description
 ------------ | -------------
 `--consumer-timeout` | Time limit to wait for consumer records. If no records are available when the request begins, then request will wait up to this time for new records to arrive.
-`--verify-cert-bundle` | If URL value begins with "https:", then certificate data is required. It must be set to a certificate file name or to certificate in string format
+`--verify-cert-bundle` | Certificate file name or certificate in string format. This option becomes mandatory if URL value begins with "https:". 
 
 #### example
 ```
 java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 --operation consume \
---url http://localhost:8080/ \
+--url https://localhost:8080/ \
 --token TOKEN3 \
 --consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
 --cookie ee92c43b218c \
@@ -282,12 +282,52 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 		}
 	],
 	"options":{
-		"cookie":["1cb4c0a18f60078ff9312682683921286d582ce7"],
+		"cookie":["ee92c43b218c"],
 		"consumer-prefix":["/databus/consumer-service/v1"],
 		"verify-cert-bundle":[""],
-		"consumer-id":["6d1dfd66-61f2-4525-ae70-e00ca6a9ffd728be124e-1696-403d-a9de-f52ebcf69e6f"],
+		"consumer-id":["6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7"],
 		"domain":["domain"],
 		"consume-timeout":[""],
+		"http-proxy":[""],
+		"url":["http://localhost:8080/"],
+		"token":["TOKEN3"]
+	}
+}
+```
+
+### commit
+It is an operation argument to set the last consumed records to successfully processed by this consumer group. Consequently, these last consumed records will not be present in the response to next consume operation execution.
+
+Note that consume and commit are operations done on a consumer group basis. If a consumer of a given consumer group consumes records and commits afterwards, then next consume operations from any consumer of such consumer group will no longer contain those records. However, those records are still available to consumers of other consumer groups as long as they have not consumed them yet and their retention period has not expired.
+
+Mandatory Options for consume | Description
+------------ | -------------
+`--consumer-id` | Consumer Id previously obtained by create operation
+`--cookie` | Cookie value obtained by create operation
+`--domain` | Cookie Domain value obtained by create operation
+`--url` | Streaming Service base URL
+`--token` | Identity token gotten by login operation
+
+#### example
+```
+java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
+--operation commit \
+--url https://localhost:8080/ \
+--token TOKEN3 \
+--consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
+--cookie ee92c43b218c \
+--domain domain
+```
+```json
+{
+	"code":"204",
+	"result":"",
+	"options":{
+		"cookie":["ee92c43b218c"],
+		"consumer-prefix":["/databus/consumer-service/v1"],
+		"verify-cert-bundle":[""],
+		"consumer-id":["6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7"],
+		"domain":["domain"],
 		"http-proxy":[""],
 		"url":["http://localhost:8080/"],
 		"token":["TOKEN3"]
