@@ -1,6 +1,6 @@
 This sample demonstrates how to establish a channel connection to the DXL streaming service by using user and password credentials authentication mechanism. Once the connection is established, the sample repeatedly consumes and displays available records for the consumer group.
 
-The majority of the sample code is shown below:
+Code highlights are shown below:
 
 ### Sample Code
 
@@ -9,12 +9,15 @@ The majority of the sample code is shown below:
 final String channelUsername = "me";
 final String channelPassword = "secret";
 ...
+// Gather the Http Proxy attributes, e.g.: FQDN or IP Address, TCP port, username, password,
+// in a single plain Java object
 httpProxySettings = new HttpProxySettings(true,
         "10.20.30.40",
         8080,
         "me",
         "secret");
 
+// Create a new Channel object
 Channel channel = new Channel(channelUrl,
         new ChannelAuthUserPass(channelUrl,
                 channelUsername,
@@ -37,7 +40,7 @@ ConsumerRecordProcessor consumerRecordCallback = new ConsumerRecordProcessor() {
 
     @Override
     public boolean processCallback(ConsumerRecords consumerRecords, String consumerId) {
-        // Print the payloads which were received. 'payloads' is a list of
+        // Print the received payloads. 'payloads' is a list of
         // dictionary objects extracted from the records received from the
         // channel.
         System.out.println(new StringBuilder("Received ")
