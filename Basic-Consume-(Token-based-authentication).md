@@ -5,6 +5,7 @@ Code highlights are shown below:
 ### Sample Code
 
 ```java
+// Create a new Channel object
 Channel channel = new Channel(channelUrl,
                 new ChannelAuthToken(token),
                 channelConsumerGroup,
@@ -25,7 +26,7 @@ Channel channel = new Channel(channelUrl,
 
                 @Override
                 public boolean processCallback(ConsumerRecords consumerRecords, String consumerId) {
-                    // Print the payloads which were received. 'payloads' is a list of
+                    // Print the received payloads. 'payloads' is a list of
                     // dictionary objects extracted from the records received from the
                     // channel.
                     System.out.println(new StringBuilder("Received ")
@@ -69,7 +70,7 @@ channel. The `consumerRecordCallback` function outputs the contents of the
 each record, its metadata  and returns `true` to indicate that the channel should
 continue consuming records. Note that if the `consumerRecordCallback` function were
 to instead return `false`, the `run()` method would stop polling the service
-for new records and would instead return.
+for new records and it would return.
 
 The final step is to call the `run()` method. The `run()` method establishes a
 consumer instance with the service, subscribes the consumer instance for records
