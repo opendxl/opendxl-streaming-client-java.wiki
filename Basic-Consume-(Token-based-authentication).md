@@ -1,6 +1,6 @@
 This sample demonstrates how to establish a channel connection to the DXL streaming service by using an identity token authentication mechanism. Once the connection is established, the sample repeatedly consumes and displays available records for the consumer group.
 
-The majority of the sample code is shown below:
+Code highlights are shown below:
 
 ### Sample Code
 
