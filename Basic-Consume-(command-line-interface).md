@@ -366,7 +366,7 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 ### delete
 It is an operation argument to delete the consumer identified by its consumer-id. Once deleted, the consumer will fail in all subsequent operations, e.g.: such consumer-id can no longer subscribe, get subscriptions, consume or commit.
 
-Mandatory Arguments for consume | Description
+Mandatory Arguments for delete | Description
 ------------ | -------------
 `--consumer-id` | Consumer Id previously obtained by create operation
 `--cookie` | Cookie value obtained by create operation
@@ -374,7 +374,7 @@ Mandatory Arguments for consume | Description
 `--url` | Streaming Service base URL
 `--token` | Identity token gotten by login operation
 
-Optional Arguments for commit | Description
+Optional Arguments for delete | Description
 ------------ | -------------
 `--consumer-prefix` | Consumer prefix URL path. If not present, then its default value will be used instead. Default value: /databus/consumer-service/v1
 `--verify-cert-bundle` | Certificate file name or certificate in String format to be able to hit Streaming Service
@@ -405,3 +405,4 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 		"token":["TOKEN3"]
 	}
 }
+```
