@@ -4,7 +4,7 @@ OpenDXL streaming client can be invoked from command line for testing or checkin
 ```
 $ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar
 
-ERROR: There are not options
+ERROR: There are no options
 Option (* = required)                  Description                           
 ---------------------                  -----------                           
 --auth-url <String: auth-url>          The URL to authorization service.     
@@ -22,7 +22,8 @@ Option (* = required)                  Description
                                        enabled (true/false), host (URL format),
                                        port (integer), username (string),
                                        password (string). Enabled, host and port are
-                                       mandatory. (default: no proxy)
+                                       mandatory. (default: no proxy). Example:
+                                       true,10.20.30.40,8080,username,password
 * --operation <String: operation>      Operations: login | create | subscribe
                                          | consume | commit | subscription   
 --password <String: password>          The password to send to authorization 
@@ -35,7 +36,7 @@ Option (* = required)                  Description
 --url <String: url>                    The URL to hit consumer service.      
 --user <String: user>                  The user name to send to authorization
                                          service.                            
---verify-cert-bundle <String: verify-  The ca certificate. (default: )       
+--verify-cert-bundle <String: verify-  The ca certificate. (default: )
   cert-bundle>                
 ```
 
@@ -54,19 +55,23 @@ subscribe | subscribe to topics
 consume | poll records from Streaming Service
 commit | mark records as read for the consumer
 delete | close and erase a consumer
-subscription | get the list of topics subscribed to
+subscriptions | get the list of topics subscribed to
 
 The sequence invocation of CLI operations to get records assuming a token has been already gotten is: `create` -> `subscribe` -> `consume` . Because of the polling model, `consume` operation should be called repeatedly to read the following records. 
 
 ### login
 It is an operation argument to get an identity token. The token is a prerequisite for the rest of the CLI operations. 
 
-Mandatory Options for login | Description
+Mandatory Arguments for login | Description
 ------------ | -------------
 `--auth-url` | Identity REST service which should return a token
 `--user` | Identity REST service user
 `--password` | Identity REST service password
-`--verify-cert-bundle` | Certificate file name to be able to hit Identity REST service
+
+Optional Arguments for login | Description
+------------ | -------------
+`--verify-cert-bundle` | Certificate filename or certificate in String format to be able to hit Identity REST service
+`--http-proxy` | Http Proxy data: whether enabled, FQDN or IP Address, TCP Port. Optional username and password
 
 #### example
 ```
@@ -95,14 +100,18 @@ $ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 ### create
 It is an operation argument to create a consumer that will be part of a specific Consumer Group and will have specific configuration. 
 
-Mandatory Options for create | Description
+Mandatory Arguments for create | Description
 ------------ | -------------
 `--url` | Streaming Service base URL
 `--token` | Identity token gotten by login operation
 `--cg` | Consumer Group name
-`--consumer-prefix` | Consumer prefix URL path
-`--verify-cert-bundle` | Certificate file name to be able to hit Streaming Service
 
+Optional Arguments for create | Description
+------------ | -------------
+`--config` | Consumer configuration, a string of comma separated values Kafka Consumer properties, e.g.: max.message.size=1000,min.message.size=200,auto.offset.reset=latest,session.timeout.ms=300000,request.timeout.ms=310000,enable.auto.commit=false
+`--consumer-prefix` | Consumer prefix URL path. If not present, then its default value will be used instead. Default value: /databus/consumer-service/v1
+`--verify-cert-bundle` | Certificate file name or certificate in String format to be able to hit Streaming Service
+`--http-proxy` | Http Proxy data: whether enabled, FQDN or IP Address, TCP Port. Optional username and password
 
 #### example
 ```
@@ -139,7 +148,7 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 ### subscribe
 It is an operation argument to set the topics from which to receive records. If operation is successful, then its response is HTTP 204 No Content without body.
 
-Mandatory Options for subscribe | Description
+Mandatory Arguments for subscribe | Description
 ------------ | -------------
 `--topic` | One or more comma-separated topic names to subscribe to
 `--consumer-id` | Consumer Id previously obtained by create operation
@@ -147,6 +156,12 @@ Mandatory Options for subscribe | Description
 `--domain` | Cookie Domain value obtained by create operation
 `--url` | Streaming Service base URL
 `--token` | Identity token gotten by login operation
+
+Optional Arguments for subscribe | Description
+------------ | -------------
+`--consumer-prefix` | Consumer prefix URL path. If not present, then its default value will be used instead. Default value: /databus/consumer-service/v1
+`--verify-cert-bundle` | Certificate file name to be able to hit Streaming Service
+`--http-proxy` | Http Proxy data: whether enabled, FQDN or IP Address, TCP Port. Optional username and password
 
 #### example
 ```
@@ -181,13 +196,19 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 ### subscriptions
 It is an operation argument to get the topics that the channel is already subscribed to. If operation is successful, then its response is HTTP 200 with a body showing the subscribed topics.
 
-Mandatory Options for subscriptions | Description
+Mandatory Arguments for subscriptions | Description
 ------------ | -------------
 `--consumer-id` | Consumer Id previously obtained by create operation
 `--cookie` | Cookie value obtained by create operation
 `--domain` | Cookie Domain value obtained by create operation
 `--url` | Streaming Service base URL
 `--token` | Identity token gotten by login operation
+
+Optional Arguments for subscribe | Description
+------------ | -------------
+`--consumer-prefix` | Consumer prefix URL path. If not present, then its default value will be used instead. Default value: /databus/consumer-service/v1
+`--verify-cert-bundle` | Certificate file name or certificate in string format. This option becomes mandatory if URL value begins with "https:"
+`--http-proxy` | Http Proxy data: whether enabled, FQDN or IP Address, TCP Port. Optional username and password
 
 #### example
 ```
@@ -223,7 +244,7 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 ### consume
 It is an operation argument to get the new records received by the subscribed topics since last call to commit. If operation is successful, then its response is HTTP 200 with a body showing the consumed records.
 
-Mandatory Options for consume | Description
+Mandatory Arguments for consume | Description
 ------------ | -------------
 `--consumer-id` | Consumer Id previously obtained by create operation
 `--cookie` | Cookie value obtained by create operation
@@ -231,10 +252,11 @@ Mandatory Options for consume | Description
 `--url` | Streaming Service base URL
 `--token` | Identity token gotten by login operation
 
-Optional Options for consume | Description
+Optional Arguments for consume | Description
 ------------ | -------------
 `--consumer-timeout` | Time limit to wait for consumer records. If no records are available when the request begins, then request will wait up to this time for new records to arrive.
-`--verify-cert-bundle` | Certificate file name or certificate in string format. This option becomes mandatory if URL value begins with "https:". 
+`--verify-cert-bundle` | Certificate file name or certificate in string format. This option becomes mandatory if URL value begins with "https:"
+`--http-proxy` | Http Proxy data: whether enabled, FQDN or IP Address, TCP Port. Optional username and password
 
 #### example
 ```
@@ -300,13 +322,19 @@ It is an operation argument to set the last consumed records to successfully pro
 
 Note that consume and commit are operations done on a consumer group basis. If a consumer of a given consumer group consumes records and commits afterwards, then next consume operations from any consumer of such consumer group will no longer contain those records. However, those records are still available to consumers of other consumer groups as long as they have not consumed them yet and their retention period has not expired.
 
-Mandatory Options for consume | Description
+Mandatory Arguments for commit | Description
 ------------ | -------------
 `--consumer-id` | Consumer Id previously obtained by create operation
 `--cookie` | Cookie value obtained by create operation
 `--domain` | Cookie Domain value obtained by create operation
 `--url` | Streaming Service base URL
 `--token` | Identity token gotten by login operation
+
+Optional Arguments for commit | Description
+------------ | -------------
+`--consumer-prefix` | Consumer prefix URL path. If not present, then its default value will be used instead. Default value: /databus/consumer-service/v1
+`--verify-cert-bundle` | Certificate file name or certificate in string format. This option becomes mandatory if URL value begins with "https:"
+`--http-proxy` | Http Proxy data: whether enabled, FQDN or IP Address, TCP Port. Optional username and password
 
 #### example
 ```
@@ -334,3 +362,28 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 	}
 }
 ```
+
+### delete
+It is an operation argument to delete the consumer identified by its consumer-id. Once deleted, the consumer will fail in all subsequent operations, e.g.: such consumer-id can no longer subscribe, get subscriptions, consume or commit.
+
+Mandatory Arguments for consume | Description
+------------ | -------------
+`--consumer-id` | Consumer Id previously obtained by create operation
+`--cookie` | Cookie value obtained by create operation
+`--domain` | Cookie Domain value obtained by create operation
+`--url` | Streaming Service base URL
+`--token` | Identity token gotten by login operation
+
+#### example
+```
+java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
+--operation delete \
+--url https://localhost:8080/ \
+--token TOKEN3 \
+--consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
+--cookie ee92c43b218c \
+--domain domain
+```
+```json
+{
+	"code":"204",
