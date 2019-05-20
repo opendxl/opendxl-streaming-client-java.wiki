@@ -77,7 +77,7 @@ Optional Arguments for login | Description
 ```
 $ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 --operation login \
---auth-url https://localhost:8080/login \
+--auth-url http://localhost:8080/login \
 --user <USER_NAME> \
 --password <PASSWORD> \ 
 --verify-cert-bundle cerf-file-name.crt
@@ -88,7 +88,7 @@ $ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 	"result": "TOKEN3",
 	"options": {
 		"password": ["PASSWORD"],
-		"auth-url": ["https://localhost:8080/login"],
+		"auth-url": ["http://localhost:8080/login"],
 		"verify-cert-bundle": ["cerf-file-name.crt"],
 		"user": ["USER_NAME"],
 		"http-proxy": [""]
@@ -117,7 +117,7 @@ Optional Arguments for create | Description
 ```
 java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 --operation create \
---url https://localhost:8080/streaming \
+--url http://localhost:8080/streaming \
 --consumer-prefix /v1 \
 --token TOKEN3 \
 --cg cg1 \
@@ -139,7 +139,7 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 		"verify-cert-bundle": ["cert-file-name.crt"],
 		"http-proxy": [""],
 		"retry": ["true"],
-		"url": ["https://localhost:8080/streaming"],
+		"url": ["http://localhost:8080/streaming"],
 		"token": ["TOKEN3"]
 	}
 }
@@ -160,7 +160,7 @@ Mandatory Arguments for subscribe | Description
 Optional Arguments for subscribe | Description
 ------------ | -------------
 `--consumer-prefix` | Consumer prefix URL path. If not present, then its default value will be used instead. Default value: /databus/consumer-service/v1
-`--verify-cert-bundle` | Certificate file name to be able to hit Streaming Service
+`--verify-cert-bundle` | Certificate file name or certificate in String format to be able to hit Streaming Service
 `--http-proxy` | Http Proxy data: whether enabled, FQDN or IP Address, TCP Port. Optional username and password
 
 #### example
@@ -171,7 +171,7 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 --consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
 --cookie ee92c43b218c \
 --domain domain \
---url https://localhost:8080/consumer-service/v1 \
+--url http://localhost:8080/consumer-service/v1 \
 --token TOKEN3 \
 --consumer-prefix /databus/consumer-service/v1
 ```
@@ -187,7 +187,7 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 		"verify-cert-bundle":[""],
 		"topic":["topic-1,topic-2,topic-3"],
 		"http-proxy":[""],
-		"url":["https://localhost:8080/databus/consumer-service/v1"],
+		"url":["http://localhost:8080/databus/consumer-service/v1"],
 		"token":["TOKEN3"]
 	}
 }
@@ -207,14 +207,14 @@ Mandatory Arguments for subscriptions | Description
 Optional Arguments for subscribe | Description
 ------------ | -------------
 `--consumer-prefix` | Consumer prefix URL path. If not present, then its default value will be used instead. Default value: /databus/consumer-service/v1
-`--verify-cert-bundle` | Certificate file name or certificate in string format. This option becomes mandatory if URL value begins with "https:"
+`--verify-cert-bundle` | Certificate file name or certificate in String format to be able to hit Streaming Service
 `--http-proxy` | Http Proxy data: whether enabled, FQDN or IP Address, TCP Port. Optional username and password
 
 #### example
 ```
 java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 --operation subscriptions \
---url https://localhost:8080/ \
+--url http://localhost:8080/ \
 --token TOKEN3 \
 --consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
 --cookie ee92c43b218c \
@@ -255,14 +255,14 @@ Mandatory Arguments for consume | Description
 Optional Arguments for consume | Description
 ------------ | -------------
 `--consumer-timeout` | Time limit to wait for consumer records. If no records are available when the request begins, then request will wait up to this time for new records to arrive.
-`--verify-cert-bundle` | Certificate file name or certificate in string format. This option becomes mandatory if URL value begins with "https:"
+`--verify-cert-bundle` | Certificate file name or certificate in String format to be able to hit Streaming Service
 `--http-proxy` | Http Proxy data: whether enabled, FQDN or IP Address, TCP Port. Optional username and password
 
 #### example
 ```
 java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 --operation consume \
---url https://localhost:8080/ \
+--url http://localhost:8080/ \
 --token TOKEN3 \
 --consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
 --cookie ee92c43b218c \
@@ -333,14 +333,14 @@ Mandatory Arguments for commit | Description
 Optional Arguments for commit | Description
 ------------ | -------------
 `--consumer-prefix` | Consumer prefix URL path. If not present, then its default value will be used instead. Default value: /databus/consumer-service/v1
-`--verify-cert-bundle` | Certificate file name or certificate in string format. This option becomes mandatory if URL value begins with "https:"
+`--verify-cert-bundle` | Certificate file name or certificate in String format to be able to hit Streaming Service
 `--http-proxy` | Http Proxy data: whether enabled, FQDN or IP Address, TCP Port. Optional username and password
 
 #### example
 ```
 java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 --operation commit \
---url https://localhost:8080/ \
+--url http://localhost:8080/ \
 --token TOKEN3 \
 --consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
 --cookie ee92c43b218c \
@@ -374,11 +374,17 @@ Mandatory Arguments for consume | Description
 `--url` | Streaming Service base URL
 `--token` | Identity token gotten by login operation
 
+Optional Arguments for commit | Description
+------------ | -------------
+`--consumer-prefix` | Consumer prefix URL path. If not present, then its default value will be used instead. Default value: /databus/consumer-service/v1
+`--verify-cert-bundle` | Certificate file name or certificate in String format to be able to hit Streaming Service
+`--http-proxy` | Http Proxy data: whether enabled, FQDN or IP Address, TCP Port. Optional username and password
+
 #### example
 ```
 java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 --operation delete \
---url https://localhost:8080/ \
+--url http://localhost:8080/ \
 --token TOKEN3 \
 --consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
 --cookie ee92c43b218c \
@@ -387,3 +393,15 @@ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
 ```json
 {
 	"code":"204",
+	"result":"",
+	"options":{
+		"cookie":["ee92c43b218c"],
+		"consumer-prefix":["/databus/consumer-service/v1"],
+		"verify-cert-bundle":[""],
+		"consumer-id":["6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7"],
+		"domain":["domain"],
+		"http-proxy":[""],
+		"url":["http://localhost:8080/"],
+		"token":["TOKEN3"]
+	}
+}
