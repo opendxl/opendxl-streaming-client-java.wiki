@@ -20,42 +20,42 @@ Channel channel = new Channel(channelUrl,
                         "me",
                         "secret"))
 
-            // Create object which processCallback() method will be called back upon by the run method (see below)
-            // when records are received from the channel
-            ConsumerRecordProcessor consumerRecordCallback = new ConsumerRecordProcessor() {
+// Create object which processCallback() method will be called back upon by the run method (see below)
+// when records are received from the channel
+ConsumerRecordProcessor consumerRecordCallback = new ConsumerRecordProcessor() {
 
-                @Override
-                public boolean processCallback(ConsumerRecords consumerRecords, String consumerId) {
-                    // Print the received payloads. 'payloads' is a list of
-                    // dictionary objects extracted from the records received
-                    // from the channel.
-                    System.out.println(new StringBuilder("Received ")
-                            .append(consumerRecords.getRecords().size())
-                            .append(" records")
-                            .toString());
+    @Override
+    public boolean processCallback(ConsumerRecords consumerRecords, String consumerId) {
+        // Print the received payloads. 'payloads' is a list of
+        // dictionary objects extracted from the records received
+        // from the channel.
+        System.out.println(new StringBuilder("Received ")
+                .append(consumerRecords.getRecords().size())
+                .append(" records")
+                .toString());
 
-                    for (ConsumerRecords.ConsumerRecord record : consumerRecords.getRecords()) {
+        for (ConsumerRecords.ConsumerRecord record : consumerRecords.getRecords()) {
 
-                        System.out.println("topic = " + record.getTopic());
-                        System.out.println("partition = " + record.getPartition());
-                        System.out.println("offset = " + record.getOffset());
-                        System.out.println("sharding key = " + record.getShardingKey());
-                        System.out.println("headers = " + record.getHeaders());
-                        System.out.println("payload = " + record.getPayload());
-                        System.out.println("decoded payload = " + new String(record.getDecodedPayload()));
-                        System.out.println("");
+            System.out.println("topic = " + record.getTopic());
+            System.out.println("partition = " + record.getPartition());
+            System.out.println("offset = " + record.getOffset());
+            System.out.println("sharding key = " + record.getShardingKey());
+            System.out.println("headers = " + record.getHeaders());
+            System.out.println("payload = " + record.getPayload());
+            System.out.println("decoded payload = " + new String(record.getDecodedPayload()));
+            System.out.println("");
 
-                    }
+        }
 
-                    // Return 'True' in order for the 'run' call to continue attempting to consume records.
-                    System.out.println("let commit records");
-                    return true;
-                }
-            };
+        // Return 'True' in order for the 'run' call to continue attempting to consume records.
+        System.out.println("let commit records");
+        return true;
+    }
+};
 
-            // Consume records indefinitely
-            final int consumePollTimeoutMs = 500;
-            channel.run(consumerRecordCallback, channelTopicSubscriptions, consumePollTimeoutMs);
+// Consume records indefinitely
+final int consumePollTimeoutMs = 500;
+channel.run(consumerRecordCallback, channelTopicSubscriptions, consumePollTimeoutMs);
 
 ```
 
