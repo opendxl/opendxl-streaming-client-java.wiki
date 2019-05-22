@@ -23,7 +23,7 @@ Option (* = required)                  Description
                                        port (integer), username (string),
                                        password (string). Enabled, host and port are
                                        mandatory. (default: no proxy). Example:
-                                       true,<0.0.0.0>,<TCP_PORT>,<USERNAME>,<PASSWORD>
+                                       true,<0.0.0.0>,<PORT>,<USERNAME>,<PASSWORD>
                                        where <0.0.0.0> must be replaced by the HttpProxy
                                        IP Address or hostname
 * --operation <String: operation>      Operations: login | create | subscribe
@@ -41,6 +41,8 @@ Option (* = required)                  Description
 --verify-cert-bundle <String: verify-  The ca certificate. (default: "", e.g.: empty string)
   cert-bundle>                
 ```
+
+_Note:_ **<0.0.0.0>** and **<PORT>** are throughout this page placeholders which you should respectively replace with the correct IP address or hostname and TCP port number of the service you are attempting to invoke. 
 
 
 ## Supported Operations
@@ -61,7 +63,6 @@ subscriptions | get the list of topics subscribed to
 
 The sequence invocation of CLI operations to get records assuming a token has already been already received is: `create` -> `subscribe` -> `consume` . Because of the polling model, `consume` operation should be called repeatedly to read the following records. 
 
-_Note:_ **<0.0.0.0>** and **<PORT>** are throughout this page placeholders which you should respectively replace with the IP with the correct address or hostname and TCP port number of the service you are attempting to invoke. 
 
 ### login
 It is an operation argument to get an identity token. The token is a prerequisite for the rest of the CLI operations. 
