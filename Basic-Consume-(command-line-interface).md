@@ -42,7 +42,7 @@ Option (* = required)                  Description
   cert-bundle>                
 ```
 
-_Note:_ <0.0.0.0> and < PORT > are throughout this page placeholders which you should respectively replace with the correct IP address or hostname and TCP port number of the service you are attempting to invoke. 
+_Note:_ <0.0.0.0> and ```<PORT>``` are throughout this page placeholders which you should respectively replace with the correct IP address or hostname and TCP port number of the service you are attempting to invoke. 
 
 
 ## Supported Operations
