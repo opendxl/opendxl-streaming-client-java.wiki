@@ -36,7 +36,7 @@ Option (* = required)                  Description
 --url <String: url>                    The URL to hit consumer service.      
 --user <String: user>                  The user name to send to authorization
                                          service.                            
---verify-cert-bundle <String: verify-  The ca certificate. (default: )
+--verify-cert-bundle <String: verify-  The ca certificate. (default: "", e.g.: empty string)
   cert-bundle>                
 ```
 
