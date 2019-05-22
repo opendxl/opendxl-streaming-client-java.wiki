@@ -2,7 +2,7 @@
 OpenDXL streaming client can be invoked from command line for testing or checking purposes. Executing CLI like a standard Java library with no arguments, will output the help:
 
 ```
-$ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar
+$ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar
 
 ERROR: There are no options
 Option (* = required)                  Description                           
@@ -44,7 +44,7 @@ Option (* = required)                  Description
 ## Operation option
 In order to get records from Streaming Service, the user has to invoke a few CLI operations. Operations arguments are placed after `--operation` option. For instance:
 ```
-$ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar --operation <OPERATION_ARGUMENT> ...
+$ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar --operation <OPERATION_ARGUMENT> ...
 ```
 ### Operation Arguments
 Operation Arguments | Description
@@ -75,7 +75,7 @@ Optional Arguments for login | Description
 
 #### example
 ```
-$ java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
+$ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation login \
 --auth-url http://localhost:8080/login \
 --user <USER_NAME> \
@@ -115,7 +115,7 @@ Optional Arguments for create | Description
 
 #### example
 ```
-java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
+java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation create \
 --url http://localhost:8080/streaming \
 --consumer-prefix /v1 \
@@ -165,7 +165,7 @@ Optional Arguments for subscribe | Description
 
 #### example
 ```
-java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
+java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation subscribe \
 --topic topic-1,topic-2,topic-3 \
 --consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
@@ -212,7 +212,7 @@ Optional Arguments for subscribe | Description
 
 #### example
 ```
-java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
+java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation subscriptions \
 --url http://localhost:8080/ \
 --token TOKEN3 \
@@ -260,7 +260,7 @@ Optional Arguments for consume | Description
 
 #### example
 ```
-java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
+java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation consume \
 --url http://localhost:8080/ \
 --token TOKEN3 \
@@ -338,7 +338,7 @@ Optional Arguments for commit | Description
 
 #### example
 ```
-java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
+java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation commit \
 --url http://localhost:8080/ \
 --token TOKEN3 \
@@ -382,7 +382,7 @@ Optional Arguments for delete | Description
 
 #### example
 ```
-java -jar opendxlstreamingclient-java-sdk-0.0.1-SNAPSHOT.jar \
+java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation delete \
 --url http://localhost:8080/ \
 --token TOKEN3 \
