@@ -2,6 +2,8 @@ This sample demonstrates how to establish a channel connection to the DXL stream
 
 Code highlights are shown below:
 
+_Note:_ ```<0.0.0.0>``` and ```<PORT>``` are placeholders which you should respectively replace with the Http Proxy IP address or hostname and TCP port number.
+
 ### Sample Code
 
 ```java
@@ -12,8 +14,8 @@ final String channelPassword = "secret";
 // Gather the Http Proxy attributes, e.g.: FQDN or IP Address, TCP port, username, password,
 // in a single plain Java object
 httpProxySettings = new HttpProxySettings(true,
-        "10.20.30.40",
-        8080,
+        <0.0.0.0>,
+        <PORT>,
         "me",
         "secret");
 
