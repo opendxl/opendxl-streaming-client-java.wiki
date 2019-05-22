@@ -61,7 +61,7 @@ subscriptions | get the list of topics subscribed to
 
 The sequence invocation of CLI operations to get records assuming a token has already been already received is: `create` -> `subscribe` -> `consume` . Because of the polling model, `consume` operation should be called repeatedly to read the following records. 
 
-Note: **<0.0.0.0>** is throughout this page a placeholder which you should replace with the IP with the correct address or hostname of the service you are attempting to invoke.
+_Note:_ **<0.0.0.0>** and **<PORT>** are throughout this page placeholders which you should respectively replace with the IP with the correct address or hostname and TCP port number of the service you are attempting to invoke. 
 
 ### login
 It is an operation argument to get an identity token. The token is a prerequisite for the rest of the CLI operations. 
@@ -81,7 +81,7 @@ Optional Arguments for login | Description
 ```
 $ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation login \
---auth-url http://localhost:8080/login \
+--auth-url http://**<0.0.0.0>**:**<PORT>**/login \
 --user <USER_NAME> \
 --password <PASSWORD> \ 
 --verify-cert-bundle cerf-file-name.crt
@@ -92,7 +92,7 @@ $ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 	"result": "TOKEN3",
 	"options": {
 		"password": ["PASSWORD"],
-		"auth-url": ["http://localhost:8080/login"],
+		"auth-url": ["http://**<0.0.0.0>**:**<PORT>**/login"],
 		"verify-cert-bundle": ["cerf-file-name.crt"],
 		"user": ["USER_NAME"],
 		"http-proxy": [""]
@@ -121,7 +121,7 @@ Optional Arguments for create | Description
 ```
 java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation create \
---url http://localhost:8080/streaming \
+--url http://**<0.0.0.0>**:**<PORT>**/streaming \
 --consumer-prefix /v1 \
 --token TOKEN3 \
 --cg cg1 \
@@ -143,7 +143,7 @@ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 		"verify-cert-bundle": ["cert-file-name.crt"],
 		"http-proxy": [""],
 		"retry": ["true"],
-		"url": ["http://localhost:8080/streaming"],
+		"url": ["http://**<0.0.0.0>**:**<PORT>**/streaming"],
 		"token": ["TOKEN3"]
 	}
 }
@@ -175,7 +175,7 @@ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
 --cookie ee92c43b218c \
 --domain domain \
---url http://localhost:8080/consumer-service/v1 \
+--url http://**<0.0.0.0>**:**<PORT>**/consumer-service/v1 \
 --token TOKEN3 \
 --consumer-prefix /databus/consumer-service/v1
 ```
@@ -191,7 +191,7 @@ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 		"verify-cert-bundle":[""],
 		"topic":["topic-1,topic-2,topic-3"],
 		"http-proxy":[""],
-		"url":["http://localhost:8080/databus/consumer-service/v1"],
+		"url":["http://**<0.0.0.0>**:**<PORT>**/databus/consumer-service/v1"],
 		"token":["TOKEN3"]
 	}
 }
@@ -218,7 +218,7 @@ Optional Arguments for subscribe | Description
 ```
 java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation subscriptions \
---url http://localhost:8080/ \
+--url http://**<0.0.0.0>**:**<PORT>**/ \
 --token TOKEN3 \
 --consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
 --cookie ee92c43b218c \
@@ -239,7 +239,7 @@ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 		"consumer-id":["6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7"],
 		"domain":["domain"],
 		"http-proxy":[""],
-		"url":["http://localhost:8080/"],
+		"url":["http://**<0.0.0.0>**:**<PORT>**/"],
 		"token":["TOKEN3"]
 	}
 }
@@ -266,7 +266,7 @@ Optional Arguments for consume | Description
 ```
 java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation consume \
---url http://localhost:8080/ \
+--url http://**<0.0.0.0>**:**<PORT>**/ \
 --token TOKEN3 \
 --consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
 --cookie ee92c43b218c \
@@ -315,7 +315,7 @@ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 		"domain":["domain"],
 		"consume-timeout":[""],
 		"http-proxy":[""],
-		"url":["http://localhost:8080/"],
+		"url":["http://**<0.0.0.0>**:**<PORT>**/"],
 		"token":["TOKEN3"]
 	}
 }
@@ -344,7 +344,7 @@ Optional Arguments for commit | Description
 ```
 java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation commit \
---url http://localhost:8080/ \
+--url http://**<0.0.0.0>**:**<PORT>**/ \
 --token TOKEN3 \
 --consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
 --cookie ee92c43b218c \
@@ -361,7 +361,7 @@ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 		"consumer-id":["6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7"],
 		"domain":["domain"],
 		"http-proxy":[""],
-		"url":["http://localhost:8080/"],
+		"url":["http://**<0.0.0.0>**:**<PORT>**/"],
 		"token":["TOKEN3"]
 	}
 }
@@ -388,7 +388,7 @@ Optional Arguments for delete | Description
 ```
 java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation delete \
---url http://localhost:8080/ \
+--url http://**<0.0.0.0>**:**<PORT>**/ \
 --token TOKEN3 \
 --consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
 --cookie ee92c43b218c \
@@ -405,7 +405,7 @@ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 		"consumer-id":["6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7"],
 		"domain":["domain"],
 		"http-proxy":[""],
-		"url":["http://localhost:8080/"],
+		"url":["http://**<0.0.0.0>**:**<PORT>**/"],
 		"token":["TOKEN3"]
 	}
 }
