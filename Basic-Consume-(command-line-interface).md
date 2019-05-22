@@ -61,6 +61,8 @@ subscriptions | get the list of topics subscribed to
 
 The sequence invocation of CLI operations to get records assuming a token has already been already received is: `create` -> `subscribe` -> `consume` . Because of the polling model, `consume` operation should be called repeatedly to read the following records. 
 
+Note: **<0.0.0.0>** is throughout this page a placeholder which you should replace with the IP with the correct address or hostname of the service you are attempting to invoke.
+
 ### login
 It is an operation argument to get an identity token. The token is a prerequisite for the rest of the CLI operations. 
 
