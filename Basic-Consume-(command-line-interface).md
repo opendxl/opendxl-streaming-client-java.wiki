@@ -42,7 +42,7 @@ Option (* = required)                  Description
   cert-bundle>                
 ```
 
-_Note:_ ```<0.0.0.0>``` and ```<PORT>``` are throughout this page placeholders which you should respectively replace with the correct IP address or hostname and TCP port number of the service you are attempting to invoke. 
+_Note:_ ```<0.0.0.0>``` and ```<PORT>``` are throughout this page placeholders which you should respectively replace with the correct IP address or hostname and TCP port number of the service you are attempting to invoke. Similarly, ```<TOKEN>``` is a placeholder for the token value received after executing the ```login``` operation.
 
 
 ## Supported Operations
@@ -90,7 +90,7 @@ $ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 ```json
 {
 	"code": "200",
-	"result": "TOKEN3",
+	"result": <TOKEN>,
 	"options": {
 		"password": ["PASSWORD"],
 		"auth-url": ["http://<0.0.0.0>:<PORT>/login"],
@@ -124,7 +124,7 @@ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation create \
 --url http://<0.0.0.0>:<PORT>/streaming \
 --consumer-prefix /v1 \
---token TOKEN3 \
+--token <TOKEN> \
 --cg cg1 \
 --verify-cert-bundle cert-file-name.crt
 ```
@@ -145,7 +145,7 @@ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 		"http-proxy": [""],
 		"retry": ["true"],
 		"url": ["http://<0.0.0.0>:<PORT>/streaming"],
-		"token": ["TOKEN3"]
+		"token": [<TOKEN>]
 	}
 }
 ```
@@ -177,7 +177,7 @@ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --cookie ee92c43b218c \
 --domain domain \
 --url http://<0.0.0.0>:<PORT>/consumer-service/v1 \
---token TOKEN3 \
+--token <TOKEN> \
 --consumer-prefix /databus/consumer-service/v1
 ```
 ```json
@@ -193,7 +193,7 @@ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 		"topic":["topic-1,topic-2,topic-3"],
 		"http-proxy":[""],
 		"url":["http://<0.0.0.0>:<PORT>/databus/consumer-service/v1"],
-		"token":["TOKEN3"]
+		"token":[<TOKEN>]
 	}
 }
 ```
@@ -220,7 +220,7 @@ Optional Arguments for subscribe | Description
 java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation subscriptions \
 --url http://<0.0.0.0>:<PORT>/ \
---token TOKEN3 \
+--token <TOKEN> \
 --consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
 --cookie ee92c43b218c \
 --domain domain
@@ -241,7 +241,7 @@ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 		"domain":["domain"],
 		"http-proxy":[""],
 		"url":["http://<0.0.0.0>:<PORT>/"],
-		"token":["TOKEN3"]
+		"token":[<TOKEN>]
 	}
 }
 ```
@@ -268,7 +268,7 @@ Optional Arguments for consume | Description
 java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation consume \
 --url http://<0.0.0.0>:<PORT>/ \
---token TOKEN3 \
+--token <TOKEN> \
 --consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
 --cookie ee92c43b218c \
 --domain domain
@@ -317,7 +317,7 @@ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 		"consume-timeout":[""],
 		"http-proxy":[""],
 		"url":["http://<0.0.0.0>:<PORT>/"],
-		"token":["TOKEN3"]
+		"token":[<TOKEN>]
 	}
 }
 ```
@@ -346,7 +346,7 @@ Optional Arguments for commit | Description
 java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation commit \
 --url http://<0.0.0.0>:<PORT>/ \
---token TOKEN3 \
+--token <TOKEN> \
 --consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
 --cookie ee92c43b218c \
 --domain domain
@@ -363,7 +363,7 @@ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 		"domain":["domain"],
 		"http-proxy":[""],
 		"url":["http://<0.0.0.0>:<PORT>/"],
-		"token":["TOKEN3"]
+		"token":[<TOKEN>]
 	}
 }
 ```
@@ -390,7 +390,7 @@ Optional Arguments for delete | Description
 java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation delete \
 --url http://<0.0.0.0>:<PORT>/ \
---token TOKEN3 \
+--token <TOKEN> \
 --consumer-id 6d1dfd66-61f2-4525-ae70-e00ca6a9ffd78e9c79e2-26e6-4cd7-8e2d-75ce2a868cd7 \
 --cookie ee92c43b218c \
 --domain domain
@@ -407,7 +407,7 @@ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 		"domain":["domain"],
 		"http-proxy":[""],
 		"url":["http://<0.0.0.0>:<PORT>/"],
-		"token":["TOKEN3"]
+		"token":[<TOKEN>]
 	}
 }
 ```
