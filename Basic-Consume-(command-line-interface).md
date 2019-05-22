@@ -23,7 +23,7 @@ Option (* = required)                  Description
                                        port (integer), username (string),
                                        password (string). Enabled, host and port are
                                        mandatory. (default: no proxy). Example:
-                                       true,<0.0.0.0>,8080,username,password
+                                       true,<0.0.0.0>,<PORT>,<USERNAME>,<PASSWORD>
                                        where <0.0.0.0> must be replaced by the HttpProxy
                                        IP Address or hostname
 * --operation <String: operation>      Operations: login | create | subscribe
