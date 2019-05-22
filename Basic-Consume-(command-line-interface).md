@@ -41,7 +41,7 @@ Option (* = required)                  Description
 ```
 
 
-## Operation option
+## Supported Operations
 In order to get records from Streaming Service, the user has to invoke a few CLI operations. Operations arguments are placed after `--operation` option. For instance:
 ```
 $ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar --operation <OPERATION_ARGUMENT> ...
