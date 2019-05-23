@@ -61,7 +61,7 @@ commit | mark records as read for the consumer
 delete | close and erase a consumer
 subscriptions | get the list of topics subscribed to
 
-The sequence invocation of CLI operations to get records assuming a token has already been already received is: `create` -> `subscribe` -> `consume` . Because of the polling model, `consume` operation should be called repeatedly to read the following records. 
+The sequence invocation of CLI operations to get records assuming a token has already been received is: `create` -> `subscribe` -> `consume` . Because of the polling model, `consume` operation should be called repeatedly to read the following records. 
 
 
 ### login
