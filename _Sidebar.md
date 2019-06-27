@@ -5,7 +5,7 @@
 * [[Overview]]
 * [[Prerequisites]]
 * [Latest Release](https://github.com/opendxl/opendxl-streaming-client-java/releases/latest)
-* [Javadoc API Documentation](https://opendxl.github.io/opendxl-streaming-client-java/docs/javadoc/index.html)
+* [Documentation](https://opendxl.github.io/opendxl-streaming-client-java/docs/index.html)
 * [[FAQ]]
 
 **Main classes**
