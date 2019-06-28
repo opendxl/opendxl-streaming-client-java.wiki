@@ -127,10 +127,49 @@ Modify the example to include the appropriate settings for the streaming service
     private static final String PROXY_USR = "";
     private static final String PROXY_PWD = "";
 ```
-Messages like the following should appear in the command window:
+#### Running
+To run this sample execute the runsample script as follows:
 ```
 $ ./runsample sample.ConsumeRecordsWithToken
- INFO [main] (Channel.java:691) - Channel is running
-Received 0 records
-let commit records
+```  
+The initial line in the output window should be similar to the following:
 ```
+INFO [main] (Channel.java:691) - Channel is running
+```
+As records are received by the sample, the contents of the message payloads should be displayed to the output window.
+```
+Received 15 records
+topic = BusinessEvents
+partition = 5
+offset = 13
+sharding key = 123
+headers = {scope=soc.evt.vi, tenantId=DBB1FA1E-6A68-4837-982E-FB8D839FF4DA, zoneId=TMP.Identity.TRUCHATOR}
+payload = SGVsbG8sIFdvcmxkLg==
+decoded payload = Hello, World.
+
+topic = BusinessEvents
+partition = 5
+offset = 14
+sharding key = 123
+headers = {scope=soc.evt.vi, tenantId=DBB1FA1E-6A68-4837-982E-FB8D839FF4DA, zoneId=TMP.Identity.TRUCHATOR}
+payload = SGVsbG8sIFdvcmxkLg==
+decoded payload = Hello, World.
+
+topic = BusinessEvents
+partition = 5
+offset = 15
+sharding key = 123
+headers = {scope=soc.evt.vi, tenantId=DBB1FA1E-6A68-4837-982E-FB8D839FF4DA, zoneId=TMP.Identity.TRUCHATOR}
+payload = SGVsbG8sIFdvcmxkLg==
+decoded payload = Hello, World.
+
+topic = BusinessEvents
+partition = 5
+offset = 16
+sharding key = 123
+headers = {scope=soc.evt.vi, tenantId=DBB1FA1E-6A68-4837-982E-FB8D839FF4DA, zoneId=TMP.Identity.TRUCHATOR}
+payload = SGVsbG8sIFdvcmxkLg==
+decoded payload = Hello, World.
+
+```
+
