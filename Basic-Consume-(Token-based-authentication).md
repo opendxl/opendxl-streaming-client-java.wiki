@@ -2,8 +2,6 @@ This sample demonstrates how to establish a channel connection to the DXL stream
 
 Code highlights are shown below:
 
-_Note:_ ```<0.0.0.0>``` and ```<PORT>``` are placeholders which you should respectively replace with the Http Proxy IP address or hostname and TCP port number.
-
 ### Sample Code
 
 ```java
