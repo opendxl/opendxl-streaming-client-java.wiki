@@ -126,3 +126,11 @@ Modify the example to include the appropriate settings for the streaming service
     private static final int PROXY_PORT = 8080;
     private static final String PROXY_USR = "";
     private static final String PROXY_PWD = "";
+```
+Messages like the following should appear in the command window:
+```
+C02XG2QJJG5J:sample hvillalb$ ./runsample sample.ConsumeRecordsWithToken
+ INFO [main] (Channel.java:691) - Channel is running
+Received 0 records
+let commit records
+```
