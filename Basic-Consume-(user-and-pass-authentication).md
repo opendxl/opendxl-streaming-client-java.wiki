@@ -116,3 +116,71 @@ headers = {sourceId=abc, scope=algo, tenantId=5ca969eb-2757-46ed-bc3f-f9266cccce
 payload = SGVsbG8gV29ybGQgYXQ6MjAxOS0wNS0wN1QxNjowMjoyMi4wNzggRXh0cmE6IDk5MVYwN0FOOUdOOUROTjVYRUo2Q09NTzQwU1ZRVFJTRlZYUUZBWVE1WjRFV1paME5XVkVRNElaVk5aTzlORkxRMTlKVEw2Q1lGNVJWV0RJRUpPQkM3OTM5TzBTTkQ5OFpKTVg=
 decoded payload = Hello World at:2019-05-07T16:02:22.078 Extra: 991V07AN9GN9DNN5XEJ6COMO40SVQTRSFVXQFAYQ5Z4EWZZ0NWVEQ4IZVNZO9NFLQ19JTL6CYF5RVWDIEJOBC7939O0SND98ZJMX
 ```
+
+### Run the sample
+#### Prerequisites
+* A DXL streaming service is available for the sample to connect to.
+* Credentials for a consumer are available for use with the sample.
+#### Setup
+Modify the example to include the appropriate settings for the streaming service channel:
+
+```java
+    private static final String CHANNEL_URL = "http://127.0.0.1:50080";
+    private static final String TOKEN = "Your_Token";
+    private static final List<String> TOPICS = Arrays.asList("topic1");
+    private static final String CONSUMER_GROUP = "sample_consumer_group";
+    private static final String VERIFY_CERTIFICATE_BUNDLE = "-----BEGIN CERTIFICATE-----"
+            + "Your Certificate if nedded"
+            + "-----END CERTIFICATE-----";
+
+    private static final boolean PROXY_ENABLED = true;
+    private static final String PROXY_HOST = "10.20.30.40";
+    private static final int PROXY_PORT = 8080;
+    private static final String PROXY_USR = "";
+    private static final String PROXY_PWD = "";
+```
+#### Running
+To run this sample execute the runsample script as follows:
+```
+$ ./runsample sample.ConsumeRecordsWithUserPass
+```  
+The initial line in the output window should be similar to the following:
+```
+INFO [main] (Channel.java:691) - Channel is running
+```
+As records are received by the sample, the contents of the message payloads should be displayed to the output window.
+```
+Received 15 records
+topic = BusinessEvents
+partition = 5
+offset = 13
+sharding key = 123
+headers = {scope=soc.evt.vi, tenantId=DBB1FA1E-6A68-4837-982E-FB8D839FF4DA, zoneId=TMP.Identity.TRUCHATOR}
+payload = SGVsbG8sIFdvcmxkLg==
+decoded payload = Hello, World.
+
+topic = BusinessEvents
+partition = 5
+offset = 14
+sharding key = 123
+headers = {scope=soc.evt.vi, tenantId=DBB1FA1E-6A68-4837-982E-FB8D839FF4DA, zoneId=TMP.Identity.TRUCHATOR}
+payload = SGVsbG8sIFdvcmxkLg==
+decoded payload = Hello, World.
+
+topic = BusinessEvents
+partition = 5
+offset = 15
+sharding key = 123
+headers = {scope=soc.evt.vi, tenantId=DBB1FA1E-6A68-4837-982E-FB8D839FF4DA, zoneId=TMP.Identity.TRUCHATOR}
+payload = SGVsbG8sIFdvcmxkLg==
+decoded payload = Hello, World.
+
+topic = BusinessEvents
+partition = 5
+offset = 16
+sharding key = 123
+headers = {scope=soc.evt.vi, tenantId=DBB1FA1E-6A68-4837-982E-FB8D839FF4DA, zoneId=TMP.Identity.TRUCHATOR}
+payload = SGVsbG8sIFdvcmxkLg==
+decoded payload = Hello, World.
+
+```
