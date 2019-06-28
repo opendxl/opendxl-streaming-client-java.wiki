@@ -129,7 +129,7 @@ Modify the example to include the appropriate settings for the streaming service
 ```
 Messages like the following should appear in the command window:
 ```
-C02XG2QJJG5J:sample hvillalb$ ./runsample sample.ConsumeRecordsWithToken
+$ ./runsample sample.ConsumeRecordsWithToken
  INFO [main] (Channel.java:691) - Channel is running
 Received 0 records
 let commit records
