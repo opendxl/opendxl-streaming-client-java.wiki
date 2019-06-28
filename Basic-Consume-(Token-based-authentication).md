@@ -16,11 +16,11 @@ Channel channel = new Channel(channelUrl,
                 true,
                 verifyCertificateBundle,
                 extraConfigs,
-                new HttpProxySettings(true,
-                        <0.0.0.0>,
-                        <PORT>,
-                        "me",
-                        "secret"))
+                new HttpProxySettings(PROXY_ENABLED,
+                        PROXY_HOST,
+                        PROXY_PORT,
+                        PROXY_USR,
+                        PROXY_PWD))
 
 // Create object which processCallback() method will be called back upon by the run method (see below)
 // when records are received from the channel
