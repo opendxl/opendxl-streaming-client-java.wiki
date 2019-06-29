@@ -40,7 +40,7 @@ Maven:
   <version>0.1.0</version>
 </dependency>
 ```
-or Gradle:
+Gradle:
 ```groovy
 compile 'com.opendxl.streaming:opendxlstreamingclient-java-sdk:0.1.0'
 ```
