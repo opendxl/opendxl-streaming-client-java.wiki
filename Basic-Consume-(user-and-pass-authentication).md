@@ -120,6 +120,7 @@ decoded payload = Hello World at:2019-05-07T16:02:22.078 Extra: 991V07AN9GN9DNN5
 #### Prerequisites
 * A DXL streaming service is available for the sample to connect to.
 * Credentials for a consumer are available for use with the sample.
+
 #### Setup
 Modify the example to include the appropriate settings for the streaming service channel:
 
