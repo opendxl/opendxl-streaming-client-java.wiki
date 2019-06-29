@@ -1,4 +1,4 @@
-# CLI (Command Line Interface)
+## CLI (Command Line Interface)
 OpenDXL streaming client can be invoked from command line for testing or checking purposes. Executing CLI like a standard Java library with no arguments, will output the help:
 
 ```
