@@ -45,12 +45,12 @@ Option (* = required)                  Description
 _Note:_ ```<0.0.0.0>``` and ```<PORT>``` are throughout this page placeholders which you should respectively replace with the correct IP address or hostname and TCP port number of the service you are attempting to invoke. Similarly, ```<TOKEN>``` is a placeholder for the token value received after executing the ```login``` operation.
 
 
-## Supported Operations
+### Supported Operations
 In order to get records from Streaming Service, the user has to invoke a few CLI operations. Operations arguments are placed after `--operation` option. For instance:
 ```
 $ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar --operation <OPERATION_ARGUMENT> ...
 ```
-### Operation Arguments
+#### Operation Arguments
 Operation Arguments | Description
 ------------ | -------------
 login | get a identity token
@@ -64,7 +64,7 @@ subscriptions | get the list of topics subscribed to
 The sequence invocation of CLI operations to get records assuming a token has already been received is: `create` -> `subscribe` -> `consume` . Because of the polling model, `consume` operation should be called repeatedly to read the following records. 
 
 
-### login
+#### login
 It is an operation argument to get an identity token. The token is a prerequisite for the rest of the CLI operations. 
 
 Mandatory Arguments for login | Description
@@ -78,7 +78,7 @@ Optional Arguments for login | Description
 `--verify-cert-bundle` | Certificate filename or certificate in String format to be able to hit Identity REST service
 `--http-proxy` | Http Proxy data: whether enabled, FQDN or IP Address, TCP Port. Optional username and password
 
-#### example
+##### example
 ```
 $ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation login \
@@ -102,7 +102,7 @@ $ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 ```
 
 
-### create
+#### create
 It is an operation argument to create a consumer that will be part of a specific Consumer Group and will have specific configuration. 
 
 Mandatory Arguments for create | Description
@@ -118,7 +118,7 @@ Optional Arguments for create | Description
 `--verify-cert-bundle` | Certificate file name or certificate in String format to be able to hit Streaming Service
 `--http-proxy` | Http Proxy data: whether enabled, FQDN or IP Address, TCP Port. Optional username and password
 
-#### example
+##### example
 ```
 java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation create \
@@ -150,7 +150,7 @@ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 }
 ```
 
-### subscribe
+#### subscribe
 It is an operation argument to set the topics from which to receive records. If operation is successful, then its response is HTTP 204 No Content without body.
 
 Mandatory Arguments for subscribe | Description
@@ -168,7 +168,7 @@ Optional Arguments for subscribe | Description
 `--verify-cert-bundle` | Certificate file name or certificate in String format to be able to hit Streaming Service
 `--http-proxy` | Http Proxy data: whether enabled, FQDN or IP Address, TCP Port. Optional username and password
 
-#### example
+##### example
 ```
 java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation subscribe \
@@ -198,7 +198,7 @@ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 }
 ```
 
-### subscriptions
+#### subscriptions
 It is an operation argument to get the topics that the channel is already subscribed to. If operation is successful, then its response is HTTP 200 with a body showing the subscribed topics.
 
 Mandatory Arguments for subscriptions | Description
@@ -215,7 +215,7 @@ Optional Arguments for subscribe | Description
 `--verify-cert-bundle` | Certificate file name or certificate in String format to be able to hit Streaming Service
 `--http-proxy` | Http Proxy data: whether enabled, FQDN or IP Address, TCP Port. Optional username and password
 
-#### example
+##### example
 ```
 java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation subscriptions \
@@ -246,7 +246,7 @@ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 }
 ```
 
-### consume
+#### consume
 It is an operation argument to get the new records received by the subscribed topics since last call to commit. If operation is successful, then its response is HTTP 200 with a body showing the consumed records.
 
 Mandatory Arguments for consume | Description
@@ -263,7 +263,7 @@ Optional Arguments for consume | Description
 `--verify-cert-bundle` | Certificate file name or certificate in String format to be able to hit Streaming Service
 `--http-proxy` | Http Proxy data: whether enabled, FQDN or IP Address, TCP Port. Optional username and password
 
-#### example
+##### example
 ```
 java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation consume \
@@ -322,7 +322,7 @@ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 }
 ```
 
-### commit
+#### commit
 It is an operation argument to set the last consumed records to successfully processed by this consumer group. Consequently, these last consumed records will not be present in the response to next consume operation execution.
 
 Note that consume and commit are operations done on a consumer group basis. If a consumer of a given consumer group consumes records and commits afterwards, then next consume operations from any consumer of such consumer group will no longer contain those records. However, those records are still available to consumers of other consumer groups as long as they have not consumed them yet and their retention period has not expired.
@@ -341,7 +341,7 @@ Optional Arguments for commit | Description
 `--verify-cert-bundle` | Certificate file name or certificate in String format to be able to hit Streaming Service
 `--http-proxy` | Http Proxy data: whether enabled, FQDN or IP Address, TCP Port. Optional username and password
 
-#### example
+##### example
 ```
 java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation commit \
@@ -368,7 +368,7 @@ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 }
 ```
 
-### delete
+#### delete
 It is an operation argument to delete the consumer identified by its consumer-id. Once deleted, the consumer will fail in all subsequent operations, e.g.: such consumer-id can no longer subscribe, get subscriptions, consume or commit.
 
 Mandatory Arguments for delete | Description
@@ -385,7 +385,7 @@ Optional Arguments for delete | Description
 `--verify-cert-bundle` | Certificate file name or certificate in String format to be able to hit Streaming Service
 `--http-proxy` | Http Proxy data: whether enabled, FQDN or IP Address, TCP Port. Optional username and password
 
-#### example
+##### example
 ```
 java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation delete \
