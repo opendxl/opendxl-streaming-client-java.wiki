@@ -1,4 +1,4 @@
-## Basic Consume user and password authentication
+## Basic Consume user-password-based authentication
 This sample demonstrates how to establish a channel connection to the DXL streaming service by using user and password credentials authentication mechanism. Once the connection is established, the sample repeatedly consumes and displays available records for the consumer group.
 
 Code highlights are shown below:
