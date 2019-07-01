@@ -125,19 +125,18 @@ decoded payload = Hello World at:2019-05-07T16:02:22.078 Extra: 991V07AN9GN9DNN5
 Modify the example to include the appropriate settings for the streaming service channel:
 
 ```java
-    private static final String CHANNEL_URL = "http://127.0.0.1:50080";
-    private static final String TOKEN = "Your_Token";
-    private static final List<String> TOPICS = Arrays.asList("topic1");
-    private static final String CONSUMER_GROUP = "sample_consumer_group";
-    private static final String VERIFY_CERTIFICATE_BUNDLE = "-----BEGIN CERTIFICATE-----"
-            + "Your Certificate if nedded"
-            + "-----END CERTIFICATE-----";
+        private static final String CHANNEL_URL = "http://127.0.0.1:50080";
+        private static final String USER_NAME = "me";
+        private static final String USER_PASSWORD = "password";
+        private static final String CONSUMER_GROUP = "sample_consumer_group";
+        private static final String VERIFY_CERTIFICATE_BUNDLE = "/mycert.crt";
+        private static final List<String> TOPICS = Arrays.asList("topic1");
 
-    private static final boolean PROXY_ENABLED = true;
-    private static final String PROXY_HOST = "10.20.30.40";
-    private static final int PROXY_PORT = 8080;
-    private static final String PROXY_USR = "";
-    private static final String PROXY_PWD = "";
+        private static final boolean PROXY_ENABLED = true;
+        private static final String PROXY_HOST = "10.20.30.40";
+        private static final int PROXY_PORT = 8080;
+        private static final String PROXY_USR = "";
+        private static final String PROXY_PWD = "";
 ```
 #### Running
 To run this sample execute the runsample script as follows:
