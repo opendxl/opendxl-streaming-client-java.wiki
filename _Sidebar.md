@@ -22,4 +22,8 @@
   * [User and Pass Auth](Basic-Consume-(User-And-Pass-authentication))
   * [Command Line Interface](Basic-Consume-(command-line-interface))
 
+**Produce Examples**
+  * [Only Produce with Token-based Auth](Basic-Produce-(Token-based-authentication))
+  * [Produce and Consume with Token-base Auth](Basic-Produce-and-Consume-(Token-based-authentication))
+
 

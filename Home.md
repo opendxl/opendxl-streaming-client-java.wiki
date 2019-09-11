@@ -6,7 +6,7 @@ Java Client Library and examples.
 ## Overview
 
 The OpenDXL Streaming Java client library is used to consume records
-from a [Data Exchange Layer](http://www.mcafee.com/us/solutions/data-exchange-layer.aspx)
+from as well as to produce records to a [Data Exchange Layer](http://www.mcafee.com/us/solutions/data-exchange-layer.aspx)
 (DXL) Streaming Service.
 
 The DXL Streaming Service exposes a REST-based API that communicates
@@ -37,10 +37,10 @@ Maven:
 <dependency>
   <groupId>com.opendxl.streaming</groupId>
   <artifactId>opendxlstreamingclient-java-sdk</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 Gradle:
 ```groovy
-compile 'com.opendxl.streaming:opendxlstreamingclient-java-sdk:0.1.0'
+compile 'com.opendxl.streaming:opendxlstreamingclient-java-sdk:0.2.0'
 ```

@@ -9,6 +9,7 @@ Code highlights are shown below:
 ...
 final String channelUsername = "me";
 final String channelPassword = "secret";
+static Logger logger = Logger.getLogger(ConsumeRecordsWithUserPass.class);
 ...
 // Gather the Http Proxy attributes, e.g.: FQDN or IP Address, TCP port, username, password,
 // in a single plain Java object
@@ -19,21 +20,19 @@ httpProxySettings = new HttpProxySettings(PROXY_ENABLED,
         PROXY_PWD);
 
 // Create a new Channel object
-Channel channel = new Channel(channelUrl,
-        new ChannelAuthUserPass(channelUrl,
-                channelUsername,
-                channelPassword,
-                null,
-                verifyCertificateBundle,
-                httpProxySettings),
-        channelConsumerGroup,
-        null,
-        null,
-        true,
-        verifyCertificateBundle,
-        extraConfigs,
-        httpProxySettings)
-
+Channel channel = new ChannelBuilder(channelUrl,
+                        new ChannelAuthUserPass(channelUrl,
+                                channelUsername,
+                                channelPassword,
+                                null,
+                                verifyCertificateBundle,
+                                httpProxySettings),
+                        channelConsumerGroup)
+                .withExtraConfigs(extraConfigs)
+                .withRetryOnFail(true)
+                .withCertificateBundle(verifyCertificateBundle)
+                .withHttpProxy(httpProxySettings)
+                .build();
 
 // Create object which processCallback() method will be called back upon by the run method (see below)
 // when records are received from the channel
@@ -44,26 +43,26 @@ ConsumerRecordProcessor consumerRecordCallback = new ConsumerRecordProcessor() {
         // Print the received payloads. 'payloads' is a list of
         // dictionary objects extracted from the records received
         // from the channel.
-        System.out.println(new StringBuilder("Received ")
+        logger.info(new StringBuilder("Received ")
                 .append(consumerRecords.getRecords().size())
                 .append(" records")
                 .toString());
 
         for (ConsumerRecords.ConsumerRecord record : consumerRecords.getRecords()) {
 
-            System.out.println("topic = " + record.getTopic());
-            System.out.println("partition = " + record.getPartition());
-            System.out.println("offset = " + record.getOffset());
-            System.out.println("sharding key = " + record.getShardingKey());
-            System.out.println("headers = " + record.getHeaders());
-            System.out.println("payload = " + record.getPayload());
-            System.out.println("decoded payload = " + new String(record.getDecodedPayload()));
-            System.out.println("");
+            logger.info("topic = " + record.getTopic());
+            logger.info("partition = " + record.getPartition());
+            logger.info("offset = " + record.getOffset());
+            logger.info("sharding key = " + record.getShardingKey());
+            logger.info("headers = " + record.getHeaders());
+            logger.info("payload = " + record.getPayload());
+            logger.info("decoded payload = " + new String(record.getDecodedPayload()));
+            logger.info("");
 
         }
 
         // Return 'True' in order for the 'run' call to continue attempting to consume records.
-        System.out.println("let commit records");
+        logger.info("let commit records");
         return true;
     }
 };
@@ -99,7 +98,7 @@ should be displayed to the output window. The output should appear similar to
 the following:
 
 ```
-topic = topic1-5ca969eb-2757-46ed-bc3f-f9266ccccea7
+topic = topic1
 partition = 0
 offset = 4
 sharding key = pool-1-thread-1-0-0
@@ -107,7 +106,7 @@ headers = {sourceId=abc, scope=algo, tenantId=5ca969eb-2757-46ed-bc3f-f9266cccce
 payload = SGVsbG8gV29ybGQgYXQ6MjAxOS0wNS0wN1QxNjowMjoxOC42NjcgRXh0cmE6IEI0ODlNOTNTSFVEME5VTVYzWlZKTU43NkJSNE5HUEE4NFIzSVI1R1NDME05WTFYT1FISjMyNzhMSzY2UFpYNTg4QU42WjEyMjlKRUE4Nlg2MDhLSUxDSDczSFRSSkQyUlNKTkQ=
 decoded payload = Hello World at:2019-05-07T16:02:18.667 Extra: B489M93SHUD0NUMV3ZVJMN76BR4NGPA84R3IR5GSC0M9Y1XOQHJ3278LK66PZX588AN6Z1229JEA86X608KILCH73HTRJD2RSJND
 
-topic = topic1-5ca969eb-2757-46ed-bc3f-f9266ccccea7
+topic = topic1
 partition = 0
 offset = 5
 sharding key = pool-1-thread-1-0-0
@@ -150,7 +149,7 @@ INFO [main] (Channel.java:691) - Channel is running
 As records are received by the sample, the contents of the message payloads should be displayed to the output window.
 ```
 Received 15 records
-topic = BusinessEvents
+topic = topic1
 partition = 5
 offset = 13
 sharding key = 123
@@ -158,7 +157,7 @@ headers = {scope=soc.evt.vi, tenantId=DBB1FA1E-6A68-4837-982E-FB8D839FF4DA, zone
 payload = SGVsbG8sIFdvcmxkLg==
 decoded payload = Hello, World.
 
-topic = BusinessEvents
+topic = topic1
 partition = 5
 offset = 14
 sharding key = 123
@@ -166,7 +165,7 @@ headers = {scope=soc.evt.vi, tenantId=DBB1FA1E-6A68-4837-982E-FB8D839FF4DA, zone
 payload = SGVsbG8sIFdvcmxkLg==
 decoded payload = Hello, World.
 
-topic = BusinessEvents
+topic = topic1
 partition = 5
 offset = 15
 sharding key = 123
@@ -174,7 +173,7 @@ headers = {scope=soc.evt.vi, tenantId=DBB1FA1E-6A68-4837-982E-FB8D839FF4DA, zone
 payload = SGVsbG8sIFdvcmxkLg==
 decoded payload = Hello, World.
 
-topic = BusinessEvents
+topic = topic1
 partition = 5
 offset = 16
 sharding key = 123
