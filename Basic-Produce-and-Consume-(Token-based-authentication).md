@@ -179,7 +179,7 @@ the following:
  INFO [Thread-0] ... - produce records 65 and 66
  INFO [Thread-0] ... - produce records 67 and 68
  INFO [main] ... - Received 3 records
- INFO [main] ... - topic = BusinessEvents
+ INFO [main] ... - topic = my-topic
  INFO [main] ... - partition = 2
  INFO [main] ... - offset = 29
  INFO [main] ... - sharding key = 29598919
@@ -187,7 +187,7 @@ the following:
  INFO [main] ... - payload = SGVsbG8gZnJvbSBPcGVuRFhMIC0gNTk=
  INFO [main] ... - decoded payload = Hello from OpenDXL - 59
  INFO [main] ... - 
- INFO [main] ... - topic = BusinessEvents
+ INFO [main] ... - topic = topic1
  INFO [main] ... - partition = 0
  INFO [main] ... - offset = 28
  INFO [main] ... - sharding key = 176927523
@@ -195,7 +195,7 @@ the following:
  INFO [main] ... - payload = SGVsbG8gZnJvbSBPcGVuRFhMIC0gNTg=
  INFO [main] ... - decoded payload = Hello from OpenDXL - 58
  INFO [main] ... - 
- INFO [main] ... - topic = BusinessEvents
+ INFO [main] ... - topic = my-topic
  INFO [main] ... - partition = 0
  INFO [main] ... - offset = 29
  INFO [main] ... - sharding key = 176927523
@@ -259,7 +259,7 @@ the contents of the message payloads should be displayed to the output window.
  INFO [Thread-0] ... - produce records 3 and 4
  INFO [Thread-0] ... - produce records 5 and 6
  INFO [main] ... - Received 2 records
- INFO [main] ... - topic = BusinessEvents
+ INFO [main] ... - topic = my-topic
  INFO [main] ... - partition = 2
  INFO [main] ... - offset = 0
  INFO [main] ... - sharding key = 29598919
@@ -267,7 +267,7 @@ the contents of the message payloads should be displayed to the output window.
  INFO [main] ... - payload = SGVsbG8gZnJvbSBPcGVuRFhMIC0gMQ==
  INFO [main] ... - decoded payload = Hello from OpenDXL - 1
  INFO [main] ... - 
- INFO [main] ... - topic = BusinessEvents
+ INFO [main] ... - topic = topic1
  INFO [main] ... - partition = 0
  INFO [main] ... - offset = 0
  INFO [main] ... - sharding key = 176927523
@@ -279,7 +279,7 @@ the contents of the message payloads should be displayed to the output window.
  INFO [Thread-0] ... - produce records 7 and 8
  INFO [Thread-0] ... - produce records 9 and 10
  INFO [main] ... - Received 1 records
- INFO [main] ... - topic = BusinessEvents
+ INFO [main] ... - topic = my-topic
  INFO [main] ... - partition = 2
  INFO [main] ... - offset = 1
  INFO [main] ... - sharding key = 29598919
@@ -291,7 +291,7 @@ the contents of the message payloads should be displayed to the output window.
  INFO [Thread-0] ... - produce records 11 and 12
  INFO [Thread-0] ... - produce records 13 and 14
  INFO [main] ... - Received 4 records
- INFO [main] ... - topic = BusinessEvents
+ INFO [main] ... - topic = topic1
  INFO [main] ... - partition = 2
  INFO [main] ... - offset = 2
  INFO [main] ... - sharding key = 29598919
@@ -299,7 +299,7 @@ the contents of the message payloads should be displayed to the output window.
  INFO [main] ... - payload = SGVsbG8gZnJvbSBPcGVuRFhMIC0gNQ==
  INFO [main] ... - decoded payload = Hello from OpenDXL - 5
  INFO [main] ... - 
- INFO [main] ... - topic = BusinessEvents
+ INFO [main] ... - topic = my-topic
  INFO [main] ... - partition = 2
  INFO [main] ... - offset = 3
  INFO [main] ... - sharding key = 29598919
@@ -307,7 +307,7 @@ the contents of the message payloads should be displayed to the output window.
  INFO [main] ... - payload = SGVsbG8gZnJvbSBPcGVuRFhMIC0gNw==
  INFO [main] ... - decoded payload = Hello from OpenDXL - 7
  INFO [main] ... - 
- INFO [main] ... - topic = BusinessEvents
+ INFO [main] ... - topic = topic1
  INFO [main] ... - partition = 0
  INFO [main] ... - offset = 1
  INFO [main] ... - sharding key = 176927523
@@ -315,7 +315,7 @@ the contents of the message payloads should be displayed to the output window.
  INFO [main] ... - payload = SGVsbG8gZnJvbSBPcGVuRFhMIC0gNA==
  INFO [main] ... - decoded payload = Hello from OpenDXL - 4
  INFO [main] ... - 
- INFO [main] ... - topic = BusinessEvents
+ INFO [main] ... - topic = my-topic
  INFO [main] ... - partition = 0
  INFO [main] ... - offset = 2
  INFO [main] ... - sharding key = 176927523
