@@ -216,7 +216,7 @@ Mandatory Arguments for subscriptions | Description
 `--url` | Streaming Service base URL
 `--token` | Identity token gotten by login operation
 
-Optional Arguments for subscribe | Description
+Optional Arguments for subscriptions | Description
 ------------ | -------------
 `--consumer-prefix` | Consumer prefix URL path. If not present, then its default value will be used instead. Default value: /databus/consumer-service/v1
 `--verify-cert-bundle` | Certificate file name or certificate in String format to be able to hit Streaming Service
